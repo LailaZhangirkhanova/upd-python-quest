@@ -1,0 +1,613 @@
+{
+  "study_set_id": "object_oriented",
+  "order": 2,
+  "chapter": 2,
+  "title": "Object-Oriented Programming",
+  "emoji": "🧱",
+  "summary": "Classes, special methods, operator overloading, iterators and inheritance.",
+  "source": {
+    "book": "Data Structures and Algorithms in Python",
+    "authors": "Michael T. Goodrich, Roberto Tamassia, Michael H. Goldwasser",
+    "chapter": 2,
+    "section": "2.7 Exercises",
+    "note": "Exercise IDs refer to the textbook. Descriptions are concise paraphrases written for Python Quest, not verbatim textbook text."
+  },
+  "exercises": [
+    {
+      "id": "R-2.4",
+      "title": "The Flower Class",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "classes",
+        "constructors",
+        "instance variables",
+        "accessors"
+      ],
+      "description": "Write a class Flower with a constructor Flower(name, petals, price) that stores a name (str), a number of petals (int), and a price (float). Provide get_name, get_petals, get_price and set_name, set_petals, set_price methods.",
+      "constraints": [
+        "Use the exact method names above.",
+        "Store the data in instance variables (self._name and so on)."
+      ],
+      "starter_code": "class Flower:\n    def __init__(self, name, petals, price):\n        # your code here\n        pass\n",
+      "hints": [
+        "Each Flower object needs its own copy of the three values.",
+        "Inside methods, data that belongs to the object is reached through self.",
+        "A getter returns self._something; a setter assigns to it. Check that every method has self as its first parameter."
+      ],
+      "tests": [
+        {
+          "setup": "f = Flower('Rose', 5, 2.5)",
+          "expr": "(f.get_name(), f.get_petals(), f.get_price())",
+          "expected": [
+            "Rose",
+            5,
+            2.5
+          ]
+        },
+        {
+          "setup": "f = Flower('Rose', 5, 2.5)\nf.set_name('Tulip')\nf.set_petals(6)\nf.set_price(1.75)",
+          "expr": "(f.get_name(), f.get_petals(), f.get_price())",
+          "expected": [
+            "Tulip",
+            6,
+            1.75
+          ]
+        },
+        {
+          "setup": "a = Flower('Lily', 6, 3.0)\nb = Flower('Daisy', 21, 0.5)\na.set_price(9.0)",
+          "expr": "(a.get_price(), b.get_price())",
+          "expected": [
+            9.0,
+            0.5
+          ],
+          "description": "Two flowers must not share data."
+        }
+      ]
+    },
+    {
+      "id": "R-2.6",
+      "title": "No Negative Payments",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "classes",
+        "exceptions",
+        "validation"
+      ],
+      "description": "The CreditCard class below accepts negative payments, which would raise the balance. Change make_payment so that it raises a ValueError when the amount is negative.",
+      "constraints": [
+        "A valid payment must still reduce the balance."
+      ],
+      "starter_code": "class CreditCard:\n    \"\"\"A consumer credit card (simplified from Section 2.3).\"\"\"\n\n    def __init__(self, customer, bank, acnt, limit):\n        self._customer = customer\n        self._bank = bank\n        self._account = acnt\n        self._limit = limit\n        self._balance = 0\n\n    def get_customer(self):\n        return self._customer\n\n    def get_bank(self):\n        return self._bank\n\n    def get_account(self):\n        return self._account\n\n    def get_limit(self):\n        return self._limit\n\n    def get_balance(self):\n        return self._balance\n\n    def charge(self, price):\n        \"\"\"Charge price to the card if there is enough credit.\n\n        Return True if the charge was processed, False if it was denied.\n        \"\"\"\n        if price + self._balance > self._limit:\n            return False\n        self._balance += price\n        return True\n\n    def make_payment(self, amount):\n        \"\"\"Reduce the balance by amount.\"\"\"\n        self._balance -= amount\n",
+      "hints": [
+        "Payments should only ever lower the balance.",
+        "Check the amount at the start of make_payment, before changing the balance.",
+        "raise ValueError('...') stops the method; make sure valid payments still work."
+      ],
+      "tests": [
+        {
+          "setup": "c = CreditCard('Ana', 'Bank', '1', 1000)\nc.charge(200)\nc.make_payment(50)",
+          "expr": "c.get_balance()",
+          "expected": 150
+        },
+        {
+          "setup": "c = CreditCard('Ana', 'Bank', '1', 1000)\nc.make_payment(-10)",
+          "raises": "ValueError"
+        },
+        {
+          "setup": "c = CreditCard('Ana', 'Bank', '1', 1000)\nc.charge(100)\ntry:\n    c.make_payment(-5)\nexcept ValueError:\n    pass",
+          "expr": "c.get_balance()",
+          "expected": 100,
+          "description": "A rejected payment must not change the balance."
+        },
+        {
+          "setup": "c = CreditCard('Ana', 'Bank', '1', 1000)\nc.make_payment(0)",
+          "expr": "c.get_balance()",
+          "expected": 0,
+          "edge": true
+        }
+      ]
+    },
+    {
+      "id": "R-2.5",
+      "title": "Type-Check Charges and Payments",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "classes",
+        "exceptions",
+        "type checking",
+        "isinstance"
+      ],
+      "description": "Revise charge and make_payment so that each checks its argument first and raises a TypeError with a message containing the word 'numeric' if the argument is not a number (int or float). Without the check, Python fails later with a confusing error message.",
+      "constraints": [
+        "Numbers must keep working exactly as before.",
+        "The TypeError message must contain the word 'numeric', e.g. 'price must be numeric'."
+      ],
+      "starter_code": "class CreditCard:\n    \"\"\"A consumer credit card (simplified from Section 2.3).\"\"\"\n\n    def __init__(self, customer, bank, acnt, limit):\n        self._customer = customer\n        self._bank = bank\n        self._account = acnt\n        self._limit = limit\n        self._balance = 0\n\n    def get_customer(self):\n        return self._customer\n\n    def get_bank(self):\n        return self._bank\n\n    def get_account(self):\n        return self._account\n\n    def get_limit(self):\n        return self._limit\n\n    def get_balance(self):\n        return self._balance\n\n    def charge(self, price):\n        \"\"\"Charge price to the card if there is enough credit.\n\n        Return True if the charge was processed, False if it was denied.\n        \"\"\"\n        if price + self._balance > self._limit:\n            return False\n        self._balance += price\n        return True\n\n    def make_payment(self, amount):\n        \"\"\"Reduce the balance by amount.\"\"\"\n        self._balance -= amount\n",
+      "hints": [
+        "Before using the argument, decide whether it is a number.",
+        "isinstance(x, (int, float)) checks for either numeric type.",
+        "Check both methods, and make sure a denied charge still returns False rather than raising."
+      ],
+      "tests": [
+        {
+          "setup": "c = CreditCard('Ana', 'Bank', '1', 500)\nc.charge('100')",
+          "raises": "TypeError",
+          "message_contains": "numeric"
+        },
+        {
+          "setup": "c = CreditCard('Ana', 'Bank', '1', 500)\nc.make_payment('20')",
+          "raises": "TypeError",
+          "message_contains": "numeric"
+        },
+        {
+          "setup": "c = CreditCard('Ana', 'Bank', '1', 500)",
+          "expr": "(c.charge(100), c.charge(450.5), c.get_balance())",
+          "expected": [
+            true,
+            false,
+            100
+          ]
+        },
+        {
+          "setup": "c = CreditCard('Ana', 'Bank', '1', 500)\nc.charge(99.5)\nc.make_payment(9.5)",
+          "expr": "c.get_balance()",
+          "expected": 90.0
+        }
+      ]
+    },
+    {
+      "id": "R-2.7",
+      "title": "Opening Balance",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "classes",
+        "constructors",
+        "default parameters"
+      ],
+      "description": "Let a new CreditCard start with a nonzero balance through an optional fifth constructor parameter. The four-argument form must still create a card with balance 0.",
+      "starter_code": "class CreditCard:\n    \"\"\"A consumer credit card (simplified from Section 2.3).\"\"\"\n\n    def __init__(self, customer, bank, acnt, limit):\n        self._customer = customer\n        self._bank = bank\n        self._account = acnt\n        self._limit = limit\n        self._balance = 0\n\n    def get_customer(self):\n        return self._customer\n\n    def get_bank(self):\n        return self._bank\n\n    def get_account(self):\n        return self._account\n\n    def get_limit(self):\n        return self._limit\n\n    def get_balance(self):\n        return self._balance\n\n    def charge(self, price):\n        \"\"\"Charge price to the card if there is enough credit.\n\n        Return True if the charge was processed, False if it was denied.\n        \"\"\"\n        if price + self._balance > self._limit:\n            return False\n        self._balance += price\n        return True\n\n    def make_payment(self, amount):\n        \"\"\"Reduce the balance by amount.\"\"\"\n        self._balance -= amount\n",
+      "hints": [
+        "Optional parameters have a default value in the def line.",
+        "Give the new parameter a default of 0 and use it to set self._balance.",
+        "Test both CreditCard('A', 'B', '1', 100) and CreditCard('A', 'B', '1', 100, 40)."
+      ],
+      "tests": [
+        {
+          "setup": "c = CreditCard('Ana', 'Bank', '1', 1000)",
+          "expr": "c.get_balance()",
+          "expected": 0
+        },
+        {
+          "setup": "c = CreditCard('Ana', 'Bank', '1', 1000, 250)",
+          "expr": "c.get_balance()",
+          "expected": 250
+        },
+        {
+          "setup": "c = CreditCard('Ana', 'Bank', '1', 1000, 950)",
+          "expr": "c.charge(100)",
+          "expected": false,
+          "description": "The opening balance counts toward the limit."
+        }
+      ]
+    },
+    {
+      "id": "R-2.9",
+      "title": "Vector Subtraction",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "operator overloading",
+        "special methods",
+        "classes"
+      ],
+      "description": "Add a __sub__ method to the Vector class so that u - v returns a new Vector holding the coordinate-wise differences.",
+      "constraints": [
+        "Raise ValueError if the dimensions differ.",
+        "Do not change u or v."
+      ],
+      "starter_code": "class Vector:\n    \"\"\"A d-dimensional vector (simplified from Section 2.3.3).\"\"\"\n\n    def __init__(self, d):\n        self._coords = [0] * d\n\n    def __len__(self):\n        return len(self._coords)\n\n    def __getitem__(self, j):\n        return self._coords[j]\n\n    def __setitem__(self, j, value):\n        self._coords[j] = value\n\n    def __add__(self, other):\n        if len(self) != len(other):\n            raise ValueError(\"dimensions must agree\")\n        result = Vector(len(self))\n        for j in range(len(self)):\n            result[j] = self[j] + other[j]\n        return result\n\n    def __eq__(self, other):\n        return isinstance(other, Vector) and self._coords == other._coords\n\n    def __repr__(self):\n        return \"<\" + str(self._coords)[1:-1] + \">\"\n",
+      "hints": [
+        "Look at how __add__ is written; subtraction has the same shape.",
+        "Create a result Vector of the right length, then fill each coordinate.",
+        "Return the new vector, and check that u is unchanged afterwards."
+      ],
+      "tests": [
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\n",
+          "expr": "V([5, 7, 9]) - V([1, 2, 3])",
+          "expected_expr": "V([4, 5, 6])"
+        },
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\nu = V([1, 1])\nw = u - V([3, -1])",
+          "expr": "(u, w)",
+          "expected_expr": "(V([1, 1]), V([-2, 2]))"
+        },
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\nV([1, 2]) - V([1, 2, 3])",
+          "raises": "ValueError"
+        }
+      ]
+    },
+    {
+      "id": "R-2.10",
+      "title": "Vector Negation",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "operator overloading",
+        "special methods"
+      ],
+      "description": "Add a __neg__ method to Vector so that -v returns a new Vector whose coordinates are the negatives of v's.",
+      "starter_code": "class Vector:\n    \"\"\"A d-dimensional vector (simplified from Section 2.3.3).\"\"\"\n\n    def __init__(self, d):\n        self._coords = [0] * d\n\n    def __len__(self):\n        return len(self._coords)\n\n    def __getitem__(self, j):\n        return self._coords[j]\n\n    def __setitem__(self, j, value):\n        self._coords[j] = value\n\n    def __add__(self, other):\n        if len(self) != len(other):\n            raise ValueError(\"dimensions must agree\")\n        result = Vector(len(self))\n        for j in range(len(self)):\n            result[j] = self[j] + other[j]\n        return result\n\n    def __eq__(self, other):\n        return isinstance(other, Vector) and self._coords == other._coords\n\n    def __repr__(self):\n        return \"<\" + str(self._coords)[1:-1] + \">\"\n",
+      "hints": [
+        "Unary minus calls __neg__(self) with no other argument.",
+        "Build and return a new Vector rather than changing self.",
+        "Try -V([0]) too: negating zero should still give zero."
+      ],
+      "tests": [
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\n",
+          "expr": "-V([1, -2, 3])",
+          "expected_expr": "V([-1, 2, -3])"
+        },
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\nv = V([4, 5])\nw = -v",
+          "expr": "v",
+          "expected_expr": "V([4, 5])",
+          "description": "v itself must not change."
+        },
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\n",
+          "expr": "-V([])",
+          "expected_expr": "V([])",
+          "edge": true
+        }
+      ]
+    },
+    {
+      "id": "R-2.12",
+      "title": "Scaling Vectors (v * 3 and 3 * v)",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "operator overloading",
+        "special methods",
+        "reflected operators"
+      ],
+      "description": "Add __mul__ so that v * k returns a new Vector scaled by the number k, and __rmul__ so that k * v works too (this combines R-2.12 and R-2.13).",
+      "starter_code": "class Vector:\n    \"\"\"A d-dimensional vector (simplified from Section 2.3.3).\"\"\"\n\n    def __init__(self, d):\n        self._coords = [0] * d\n\n    def __len__(self):\n        return len(self._coords)\n\n    def __getitem__(self, j):\n        return self._coords[j]\n\n    def __setitem__(self, j, value):\n        self._coords[j] = value\n\n    def __add__(self, other):\n        if len(self) != len(other):\n            raise ValueError(\"dimensions must agree\")\n        result = Vector(len(self))\n        for j in range(len(self)):\n            result[j] = self[j] + other[j]\n        return result\n\n    def __eq__(self, other):\n        return isinstance(other, Vector) and self._coords == other._coords\n\n    def __repr__(self):\n        return \"<\" + str(self._coords)[1:-1] + \">\"\n",
+      "hints": [
+        "v * 3 calls v.__mul__(3). 3 * v first tries int's multiplication, which fails, so Python calls v.__rmul__(3).",
+        "__rmul__ can simply reuse __mul__.",
+        "Make sure both methods return a new Vector."
+      ],
+      "tests": [
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\n",
+          "expr": "V([1, 2, 3]) * 3",
+          "expected_expr": "V([3, 6, 9])"
+        },
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\n",
+          "expr": "3 * V([1, 2, 3])",
+          "expected_expr": "V([3, 6, 9])"
+        },
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\n",
+          "expr": "V([2, -4]) * 0.5",
+          "expected_expr": "V([1.0, -2.0])"
+        }
+      ]
+    },
+    {
+      "id": "R-2.15",
+      "title": "Flexible Vector Constructor",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "constructors",
+        "type checking",
+        "iterables"
+      ],
+      "description": "Change the Vector constructor so that Vector(d) with an integer still makes a zero vector of dimension d, while Vector(sequence) makes a vector whose coordinates are the sequence's values, for example Vector([4, 7, 5]).",
+      "starter_code": "class Vector:\n    \"\"\"A d-dimensional vector (simplified from Section 2.3.3).\"\"\"\n\n    def __init__(self, d):\n        self._coords = [0] * d\n\n    def __len__(self):\n        return len(self._coords)\n\n    def __getitem__(self, j):\n        return self._coords[j]\n\n    def __setitem__(self, j, value):\n        self._coords[j] = value\n\n    def __add__(self, other):\n        if len(self) != len(other):\n            raise ValueError(\"dimensions must agree\")\n        result = Vector(len(self))\n        for j in range(len(self)):\n            result[j] = self[j] + other[j]\n        return result\n\n    def __eq__(self, other):\n        return isinstance(other, Vector) and self._coords == other._coords\n\n    def __repr__(self):\n        return \"<\" + str(self._coords)[1:-1] + \">\"\n",
+      "hints": [
+        "The constructor must look at what kind of argument it received.",
+        "isinstance(d, int) tells you which case you are in.",
+        "In the sequence case, store a list copy of the values so later changes to the caller's list do not affect the vector."
+      ],
+      "tests": [
+        {
+          "expr": "Vector(3)._coords",
+          "expected": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "expr": "Vector([4, 7, 5])._coords",
+          "expected": [
+            4,
+            7,
+            5
+          ]
+        },
+        {
+          "expr": "len(Vector((1, 2)))",
+          "expected": 2
+        },
+        {
+          "setup": "data = [1, 2]\nv = Vector(data)\ndata.append(3)",
+          "expr": "len(v)",
+          "expected": 2,
+          "description": "The vector should keep its own copy of the data."
+        }
+      ]
+    },
+    {
+      "id": "C-2.25",
+      "title": "One __mul__, Two Meanings",
+      "type": "code",
+      "difficulty": "hard",
+      "concepts": [
+        "operator overloading",
+        "run-time type checking",
+        "dot product"
+      ],
+      "description": "Write a single Vector.__mul__ that returns the dot product (a number) when the other operand is a Vector, and a new scaled Vector when it is a number.",
+      "constraints": [
+        "Raise ValueError for a dot product of vectors with different dimensions."
+      ],
+      "starter_code": "class Vector:\n    \"\"\"A d-dimensional vector (simplified from Section 2.3.3).\"\"\"\n\n    def __init__(self, d):\n        self._coords = [0] * d\n\n    def __len__(self):\n        return len(self._coords)\n\n    def __getitem__(self, j):\n        return self._coords[j]\n\n    def __setitem__(self, j, value):\n        self._coords[j] = value\n\n    def __add__(self, other):\n        if len(self) != len(other):\n            raise ValueError(\"dimensions must agree\")\n        result = Vector(len(self))\n        for j in range(len(self)):\n            result[j] = self[j] + other[j]\n        return result\n\n    def __eq__(self, other):\n        return isinstance(other, Vector) and self._coords == other._coords\n\n    def __repr__(self):\n        return \"<\" + str(self._coords)[1:-1] + \">\"\n",
+      "hints": [
+        "The method must branch on the type of its argument.",
+        "isinstance(other, Vector) distinguishes the two cases.",
+        "The dot product adds up self[j] * other[j]; it returns a number, not a Vector."
+      ],
+      "tests": [
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\n",
+          "expr": "V([1, 2, 3]) * V([4, 5, 6])",
+          "expected": 32
+        },
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\n",
+          "expr": "V([1, 2, 3]) * 2",
+          "expected_expr": "V([2, 4, 6])"
+        },
+        {
+          "setup": "def V(values):\n    v = Vector(len(values))\n    for j, x in enumerate(values):\n        v[j] = x\n    return v\nV([1]) * V([1, 2])",
+          "raises": "ValueError"
+        }
+      ]
+    },
+    {
+      "id": "C-2.26",
+      "title": "Reversed Sequence Iterator",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "iterators",
+        "__next__",
+        "StopIteration",
+        "classes"
+      ],
+      "description": "Write a class ReversedSequenceIterator(seq) that iterates over any sequence from its last element to its first. The first next() returns the last element, and StopIteration is raised once all elements have been produced.",
+      "starter_code": "class ReversedSequenceIterator:\n    def __init__(self, sequence):\n        pass\n\n    def __next__(self):\n        pass\n\n    def __iter__(self):\n        return self\n",
+      "hints": [
+        "Keep an index that starts at the last position and moves toward the front.",
+        "The last valid index is len(sequence) - 1; the first is 0.",
+        "Raise StopIteration when the index goes past the front. An empty sequence should stop immediately."
+      ],
+      "tests": [
+        {
+          "expr": "list(ReversedSequenceIterator([1, 2, 3]))",
+          "expected": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "expr": "list(ReversedSequenceIterator('abc'))",
+          "expected": [
+            "c",
+            "b",
+            "a"
+          ]
+        },
+        {
+          "expr": "list(ReversedSequenceIterator([]))",
+          "expected": [],
+          "edge": true
+        },
+        {
+          "setup": "it = ReversedSequenceIterator([9])\nnext(it)",
+          "expr": "next(it)",
+          "raises": "StopIteration",
+          "edge": true
+        }
+      ]
+    },
+    {
+      "id": "C-2.27",
+      "title": "Fast Membership for Range",
+      "type": "code",
+      "difficulty": "hard",
+      "concepts": [
+        "special methods",
+        "efficiency",
+        "arithmetic"
+      ],
+      "description": "Without __contains__, the test k in r walks through the whole Range. Add a __contains__ method that answers in constant time, independent of the length of the range.",
+      "constraints": [
+        "Must handle negative steps too.",
+        "Tests use ranges with a hundred million elements, so iterating will time out."
+      ],
+      "starter_code": "class Range:\n    \"\"\"A simplified version of Python's range class (Section 2.3.5).\"\"\"\n\n    def __init__(self, start, stop=None, step=1):\n        if step == 0:\n            raise ValueError(\"step cannot be 0\")\n        if stop is None:\n            start, stop = 0, start\n        if step > 0:\n            self._length = max(0, (stop - start + step - 1) // step)\n        else:\n            self._length = max(0, (start - stop - step - 1) // -step)\n        self._start = start\n        self._step = step\n\n    def __len__(self):\n        return self._length\n\n    def __getitem__(self, k):\n        if k < 0:\n            k += len(self)\n        if not 0 <= k < self._length:\n            raise IndexError(\"index out of range\")\n        return self._start + k * self._step\n\n    # add __contains__ here\n",
+      "timeout": 4,
+      "hints": [
+        "A value belongs to the range if it lies between the endpoints and is reachable in whole steps from start.",
+        "(k - start) % step == 0 checks the 'whole steps' part.",
+        "With a negative step, the values decrease; compute the index (k - start) // step and check it is between 0 and len - 1."
+      ],
+      "tests": [
+        {
+          "expr": "99999999 in Range(100000000)",
+          "expected": true
+        },
+        {
+          "expr": "100000000 in Range(100000000)",
+          "expected": false,
+          "edge": true
+        },
+        {
+          "expr": "(5 in Range(1, 10, 2), 4 in Range(1, 10, 2), -1 in Range(1, 10, 2))",
+          "expected": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "expr": "(8 in Range(10, 0, -2), 0 in Range(10, 0, -2), 7 in Range(10, 0, -2))",
+          "expected": [
+            true,
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C-2.31",
+      "title": "Absolute-Difference Progression",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "inheritance",
+        "super()",
+        "overriding"
+      ],
+      "description": "Write a class AbsDiffProgression that extends Progression. Each value is the absolute difference of the previous two. The constructor takes the first two values, with defaults 2 and 200.",
+      "provided": "The Progression base class is already loaded for you (it is shown in the exercise panel).",
+      "preamble": "class Progression:\n    \"\"\"Iterator producing a generic progression (simplified from Section 2.4.2).\n\n    Subclasses override _advance() to compute the next value from\n    self._current. Setting self._current to None ends the progression.\n    \"\"\"\n\n    def __init__(self, start=0):\n        self._current = start\n\n    def _advance(self):\n        self._current += 1\n\n    def __next__(self):\n        if self._current is None:\n            raise StopIteration()\n        answer = self._current\n        self._advance()\n        return answer\n\n    def __iter__(self):\n        return self\n\n    def first_values(self, n):\n        \"\"\"Return a list with the next n values of the progression.\"\"\"\n        return [next(self) for _ in range(n)]\n",
+      "starter_code": "class AbsDiffProgression(Progression):\n    def __init__(self, first=2, second=200):\n        pass\n\n    def _advance(self):\n        pass\n",
+      "hints": [
+        "You need to remember two values: the current one and the one before it.",
+        "Call super().__init__(first) so the base class sets self._current, then store the previous value yourself.",
+        "In _advance, update both stored values at once, e.g. self._prev, self._current = self._current, abs(...)."
+      ],
+      "tests": [
+        {
+          "expr": "AbsDiffProgression().first_values(5)",
+          "expected": [
+            2,
+            200,
+            198,
+            2,
+            196
+          ]
+        },
+        {
+          "expr": "AbsDiffProgression(10, 4).first_values(6)",
+          "expected": [
+            10,
+            4,
+            6,
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "expr": "isinstance(AbsDiffProgression(), Progression)",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C-2.32",
+      "title": "Square-Root Progression",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "inheritance",
+        "floats",
+        "overriding"
+      ],
+      "description": "Write a class SqrtProgression that extends Progression. Each value is the square root of the previous one. The constructor takes an optional start value, defaulting to 65536.",
+      "preamble": "class Progression:\n    \"\"\"Iterator producing a generic progression (simplified from Section 2.4.2).\n\n    Subclasses override _advance() to compute the next value from\n    self._current. Setting self._current to None ends the progression.\n    \"\"\"\n\n    def __init__(self, start=0):\n        self._current = start\n\n    def _advance(self):\n        self._current += 1\n\n    def __next__(self):\n        if self._current is None:\n            raise StopIteration()\n        answer = self._current\n        self._advance()\n        return answer\n\n    def __iter__(self):\n        return self\n\n    def first_values(self, n):\n        \"\"\"Return a list with the next n values of the progression.\"\"\"\n        return [next(self) for _ in range(n)]\n",
+      "provided": "The Progression base class is already loaded for you.",
+      "starter_code": "class SqrtProgression(Progression):\n    def __init__(self, start=65536):\n        pass\n\n    def _advance(self):\n        pass\n",
+      "hints": [
+        "Only _advance needs new behavior; the base class handles iteration.",
+        "x ** 0.5 or math.sqrt(x) computes a square root.",
+        "Do not forget to pass start along to the base class constructor."
+      ],
+      "tests": [
+        {
+          "expr": "SqrtProgression().first_values(5)",
+          "expected": [
+            65536,
+            256.0,
+            16.0,
+            4.0,
+            2.0
+          ],
+          "tolerance": 1e-09
+        },
+        {
+          "expr": "SqrtProgression(81).first_values(3)",
+          "expected": [
+            81,
+            9.0,
+            3.0
+          ],
+          "tolerance": 1e-09
+        },
+        {
+          "expr": "SqrtProgression(2).first_values(2)[1]",
+          "expected": 1.4142135623730951,
+          "tolerance": 1e-09
+        }
+      ]
+    },
+    {
+      "id": "R-2.17",
+      "title": "Method Lookup in an Inheritance Tree",
+      "type": "mcq",
+      "difficulty": "easy",
+      "concepts": [
+        "inheritance",
+        "method resolution"
+      ],
+      "question": "Horse defines run() and jump(). Racer extends Horse and defines race() only. For r = Racer(), what happens when you call r.jump()?",
+      "options": [
+        {
+          "text": "Python runs jump() from object, the base of all classes",
+          "misconception": "inheritance"
+        },
+        {
+          "text": "AttributeError, because Racer does not define jump()",
+          "misconception": "inheritance"
+        },
+        {
+          "text": "It runs race() instead, the only method Racer defines",
+          "misconception": "inheritance"
+        },
+        {
+          "text": "Python finds jump() in Horse and runs it",
+          "misconception": null
+        }
+      ],
+      "answer": 3,
+      "explanation": "Attribute lookup checks the instance, then its class (Racer), then the base classes in order (Horse, then object). jump() is found in Horse."
+    }
+  ]
+}

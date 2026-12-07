@@ -1,0 +1,838 @@
+{
+  "study_set_id": "algorithm_analysis",
+  "order": 3,
+  "chapter": 3,
+  "title": "Algorithm Analysis",
+  "emoji": "⏱️",
+  "summary": "Big-O reasoning, nested loops, closed forms and linear-time algorithms.",
+  "source": {
+    "book": "Data Structures and Algorithms in Python",
+    "authors": "Michael T. Goodrich, Roberto Tamassia, Michael H. Goldwasser",
+    "chapter": 3,
+    "section": "3.5 Exercises",
+    "note": "Exercise IDs refer to the textbook. Descriptions are concise paraphrases written for Python Quest, not verbatim textbook text."
+  },
+  "exercises": [
+    {
+      "id": "R-3.23",
+      "title": "Running Time: Simple Sum",
+      "type": "mcq",
+      "difficulty": "easy",
+      "concepts": [
+        "big-O",
+        "loops"
+      ],
+      "question": "Give a big-Oh characterization, in terms of n = len(S), of this function's running time.",
+      "options": [
+        {
+          "text": "O(n log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(1)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n²)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n³)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n)",
+          "misconception": null
+        }
+      ],
+      "answer": 5,
+      "explanation": "The loop body runs once per element and does constant work, so the total is proportional to n.",
+      "code": "def total(S):\n    n = len(S)\n    result = 0\n    for j in range(n):\n        result += S[j]\n    return result"
+    },
+    {
+      "id": "R-3.24",
+      "title": "Running Time: Every Other Element",
+      "type": "mcq",
+      "difficulty": "easy",
+      "concepts": [
+        "big-O",
+        "loops",
+        "range step"
+      ],
+      "question": "What is the running time of this function, in terms of n = len(S)?",
+      "options": [
+        {
+          "text": "O(log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n²)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n)",
+          "misconception": null
+        },
+        {
+          "text": "O(n log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(1)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n³)",
+          "misconception": "big_o_analysis"
+        }
+      ],
+      "answer": 2,
+      "explanation": "The loop runs about n/2 times. Constant factors such as 1/2 are dropped, so the running time is still O(n), not O(log n).",
+      "code": "def even_index_total(S):\n    n = len(S)\n    result = 0\n    for j in range(0, n, 2):\n        result += S[j]\n    return result"
+    },
+    {
+      "id": "R-3.25",
+      "title": "Running Time: Nested Prefix Sums",
+      "type": "mcq",
+      "difficulty": "medium",
+      "concepts": [
+        "big-O",
+        "nested loops"
+      ],
+      "question": "What is the running time of this function, in terms of n = len(S)?",
+      "options": [
+        {
+          "text": "O(n)",
+          "misconception": "nested_loops"
+        },
+        {
+          "text": "O(1)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n³)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n²)",
+          "misconception": null
+        },
+        {
+          "text": "O(log n)",
+          "misconception": "big_o_analysis"
+        }
+      ],
+      "answer": 4,
+      "explanation": "The inner loop runs j + 1 times for each j, giving 1 + 2 + ... + n = n(n+1)/2 steps, which is O(n²).",
+      "code": "def prefix_total_slow(S):\n    n = len(S)\n    result = 0\n    for j in range(n):\n        for k in range(1 + j):\n            result += S[k]\n    return result"
+    },
+    {
+      "id": "R-3.26",
+      "title": "Running Time: Running Prefix",
+      "type": "mcq",
+      "difficulty": "medium",
+      "concepts": [
+        "big-O",
+        "loops",
+        "accumulators"
+      ],
+      "question": "This function computes the same value as the previous one. What is its running time?",
+      "options": [
+        {
+          "text": "O(1)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n²)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n³)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n)",
+          "misconception": null
+        },
+        {
+          "text": "O(log n)",
+          "misconception": "big_o_analysis"
+        }
+      ],
+      "answer": 4,
+      "explanation": "Keeping a running prefix avoids recomputing each prefix from scratch, so there is a single loop of n iterations: O(n).",
+      "code": "def prefix_total_fast(S):\n    prefix = 0\n    result = 0\n    for j in range(len(S)):\n        prefix += S[j]\n        result += prefix\n    return result"
+    },
+    {
+      "id": "R-3.27",
+      "title": "Running Time: Triple Nesting",
+      "type": "mcq",
+      "difficulty": "medium",
+      "concepts": [
+        "big-O",
+        "nested loops"
+      ],
+      "question": "A and B have the same length n. What is the running time?",
+      "options": [
+        {
+          "text": "O(n log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n³)",
+          "misconception": null
+        },
+        {
+          "text": "O(1)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n²)",
+          "misconception": "nested_loops"
+        },
+        {
+          "text": "O(n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(log n)",
+          "misconception": "big_o_analysis"
+        }
+      ],
+      "answer": 1,
+      "explanation": "For each of the n values of i, the inner two loops do the O(n²) prefix-sum work again, giving O(n³).",
+      "code": "def count_matches(A, B):\n    n = len(A)\n    count = 0\n    for i in range(n):\n        total = 0\n        for j in range(n):\n            for k in range(1 + j):\n                total += A[k]\n        if B[i] == total:\n            count += 1\n    return count"
+    },
+    {
+      "id": "R-3.29",
+      "title": "O(log n) Work Per Element",
+      "type": "mcq",
+      "difficulty": "easy",
+      "concepts": [
+        "big-O",
+        "composition"
+      ],
+      "question": "Algorithm A does an O(log n)-time computation for each entry of an n-element sequence. What is its worst-case running time?",
+      "options": [
+        {
+          "text": "O(n²)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n log n)",
+          "misconception": null
+        },
+        {
+          "text": "O(n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(1)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n³)",
+          "misconception": "big_o_analysis"
+        }
+      ],
+      "answer": 1,
+      "explanation": "n entries times O(log n) work each gives O(n log n)."
+    },
+    {
+      "id": "R-3.31",
+      "title": "Odd and Even Work",
+      "type": "mcq",
+      "difficulty": "medium",
+      "concepts": [
+        "big-O",
+        "best and worst case"
+      ],
+      "question": "Algorithm C does O(n) work for each even number and O(log n) work for each odd number in an n-element sequence. What is its worst-case running time?",
+      "options": [
+        {
+          "text": "O(log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n log n)",
+          "misconception": "best_vs_worst_case"
+        },
+        {
+          "text": "O(n²)",
+          "misconception": null
+        },
+        {
+          "text": "O(n³)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(1)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n)",
+          "misconception": "big_o_analysis"
+        }
+      ],
+      "answer": 2,
+      "explanation": "The worst case is when every number is even: n elements times O(n) each is O(n²). (The best case, all odd, is O(n log n).)"
+    },
+    {
+      "id": "R-3.32",
+      "title": "Growing Work Per Element",
+      "type": "mcq",
+      "difficulty": "medium",
+      "concepts": [
+        "big-O",
+        "summations"
+      ],
+      "question": "Algorithm D calls Algorithm E on each element S[i], and E takes O(i) time on S[i]. What is D's worst-case running time?",
+      "options": [
+        {
+          "text": "O(1)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n)",
+          "misconception": "summations"
+        },
+        {
+          "text": "O(n log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n²)",
+          "misconception": null
+        },
+        {
+          "text": "O(n³)",
+          "misconception": "big_o_analysis"
+        }
+      ],
+      "answer": 4,
+      "explanation": "The total is about 0 + 1 + 2 + ... + (n-1) = n(n-1)/2, which is O(n²)."
+    },
+    {
+      "id": "R-3.6",
+      "title": "Sum of Even Numbers in O(1)",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "closed-form formulas",
+        "big-O",
+        "arithmetic"
+      ],
+      "function_name": "sum_of_evens",
+      "parameters": [
+        "n"
+      ],
+      "description": "Return the sum of all even numbers from 0 to 2n (inclusive) for a positive integer n, using a constant-time formula.",
+      "constraints": [
+        "No loops: derive a closed form.",
+        "Tests use n up to 10¹⁸."
+      ],
+      "rules": {
+        "forbid_loops": true,
+        "forbid_calls": [
+          "sum"
+        ]
+      },
+      "starter_code": "def sum_of_evens(n):\n    \"\"\"Return 0 + 2 + 4 + ... + 2n in O(1) time.\"\"\"\n    pass\n",
+      "hints": [
+        "Factor out the 2: 0 + 2 + ... + 2n = 2(0 + 1 + ... + n).",
+        "The sum 1 + 2 + ... + n has a well-known closed form (Gauss).",
+        "Check n = 1 (0 + 2 = 2) and n = 3 (0 + 2 + 4 + 6 = 12). Use integer arithmetic so huge n stays exact."
+      ],
+      "tests": [
+        {
+          "args": [
+            1
+          ],
+          "expected": 2,
+          "edge": true
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": 110
+        },
+        {
+          "args": [
+            1000000000000000000
+          ],
+          "expected": 1000000000000000001000000000000000000
+        }
+      ]
+    },
+    {
+      "id": "Sec-3.3.3",
+      "title": "Prefix Averages in Linear Time",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "big-O",
+        "accumulators",
+        "lists"
+      ],
+      "function_name": "prefix_average",
+      "parameters": [
+        "S"
+      ],
+      "description": "Return a list A where A[j] is the average of S[0], ..., S[j]. Your algorithm must run in O(n) time (Section 3.3.3 compares quadratic and linear versions).",
+      "constraints": [
+        "A test uses 200,000 numbers; a quadratic algorithm will time out."
+      ],
+      "no_mutation": true,
+      "starter_code": "def prefix_average(S):\n    \"\"\"Return the list of prefix averages of S in O(n) time.\"\"\"\n    pass\n",
+      "hints": [
+        "Recomputing each prefix sum from scratch is what makes the slow version quadratic.",
+        "Keep a running total as you move through S.",
+        "A[j] divides by j + 1, not j. An empty S should give []."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": [
+            1.0,
+            1.5,
+            2.0,
+            2.5
+          ],
+          "tolerance": 1e-09
+        },
+        {
+          "args": [
+            [
+              10
+            ]
+          ],
+          "expected": [
+            10.0
+          ],
+          "tolerance": 1e-09,
+          "edge": true
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": [],
+          "edge": true
+        },
+        {
+          "args_expr": "[[1] * 200000]",
+          "check": "len(result) == 200000 and result[-1] == 1",
+          "check_description": "200,000 averages, all equal to 1, computed quickly",
+          "description": "Performance test"
+        }
+      ]
+    },
+    {
+      "id": "C-3.45",
+      "title": "Find the Missing Number",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "big-O",
+        "space complexity",
+        "arithmetic"
+      ],
+      "function_name": "find_missing",
+      "parameters": [
+        "S"
+      ],
+      "description": "S holds n - 1 distinct integers from the range 0 to n - 1, so exactly one number in that range is missing. Return it in O(n) time using O(1) extra space.",
+      "constraints": [
+        "Do not build a set, dict, or another list (O(1) extra space).",
+        "Do not sort S."
+      ],
+      "rules": {
+        "forbid_calls": [
+          "set",
+          "dict",
+          "sorted",
+          "list"
+        ],
+        "forbid_methods": [
+          "sort"
+        ]
+      },
+      "no_mutation": true,
+      "starter_code": "def find_missing(S):\n    \"\"\"Return the one number from range(len(S) + 1) that is not in S.\"\"\"\n    pass\n",
+      "hints": [
+        "You already know what the numbers would add up to if nothing were missing.",
+        "With n = len(S) + 1, the full range 0..n-1 sums to n(n-1)/2.",
+        "Subtract the actual total from the expected total. Check S = [] (the missing number is 0)."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              0,
+              1,
+              3
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 0,
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "expected": 3,
+          "edge": true
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0,
+          "edge": true
+        },
+        {
+          "args_expr": "[[x for x in range(300000) if x != 123456]]",
+          "expected": 123456,
+          "description": "Performance test"
+        }
+      ]
+    },
+    {
+      "id": "C-3.54",
+      "title": "Most Frequent Value",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "big-O",
+        "counting",
+        "lists"
+      ],
+      "function_name": "most_frequent",
+      "parameters": [
+        "S"
+      ],
+      "description": "S contains n integers taken from 0 to 4n (repeats allowed). Return a value that occurs most often. If several values tie, return the smallest of them. Aim for O(n) time.",
+      "constraints": [
+        "A test uses 200,000 values; calling S.count() for every element is too slow."
+      ],
+      "starter_code": "def most_frequent(S):\n    \"\"\"Return the most frequent value of S (smallest on ties).\"\"\"\n    pass\n",
+      "hints": [
+        "Because the values are small (at most 4n), you can count them all in one pass.",
+        "A list of 4n + 1 counters, indexed by value, works; so does a dict.",
+        "To break ties toward the smallest value, scan the counters from low to high and only replace the best on a strictly larger count."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1,
+              3
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              4,
+              4,
+              0,
+              0
+            ]
+          ],
+          "expected": 0,
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              3
+            ]
+          ],
+          "expected": 3,
+          "edge": true
+        },
+        {
+          "args_expr": "[[i % 1000 for i in range(200000)] + [999]]",
+          "expected": 999,
+          "description": "Performance test"
+        }
+      ]
+    },
+    {
+      "id": "C-3.50",
+      "title": "Horner's Method",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "big-O",
+        "polynomials",
+        "loops"
+      ],
+      "function_name": "horner",
+      "parameters": [
+        "coefficients",
+        "x"
+      ],
+      "description": "coefficients[i] is a_i, the coefficient of x^i. Return p(x) = a_0 + a_1·x + ... + a_n·x^n using Horner's method, so that only O(n) arithmetic operations are used.",
+      "constraints": [
+        "Do not use the ** operator or pow()."
+      ],
+      "rules": {
+        "forbid_operators": [
+          "**"
+        ],
+        "forbid_calls": [
+          "pow"
+        ]
+      },
+      "starter_code": "def horner(coefficients, x):\n    \"\"\"Evaluate the polynomial with the given coefficients at x.\"\"\"\n    pass\n",
+      "hints": [
+        "Rewrite p(x) as a_0 + x(a_1 + x(a_2 + ...)).",
+        "Start from the highest-degree coefficient and work down to a_0.",
+        "Each step does result = result * x + a_i. An empty coefficient list means p(x) = 0."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            2
+          ],
+          "expected": 17
+        },
+        {
+          "args": [
+            [
+              5
+            ],
+            10
+          ],
+          "expected": 5,
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            3
+          ],
+          "expected": 27
+        },
+        {
+          "args": [
+            [],
+            4
+          ],
+          "expected": 0,
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              2,
+              -1,
+              0.5
+            ],
+            4
+          ],
+          "expected": 6.0,
+          "tolerance": 1e-09
+        }
+      ]
+    },
+    {
+      "id": "C-3.36",
+      "title": "Ten Largest Elements",
+      "type": "code",
+      "difficulty": "hard",
+      "concepts": [
+        "big-O",
+        "selection",
+        "lists"
+      ],
+      "function_name": "ten_largest",
+      "parameters": [
+        "S"
+      ],
+      "description": "Return the ten largest elements of S in decreasing order (or all of them, in decreasing order, if S has fewer than ten). Aim for O(n) time: one pass that keeps a small list of the best values so far.",
+      "constraints": [
+        "Do not sort the whole sequence.",
+        "Leave S unchanged."
+      ],
+      "rules": {
+        "forbid_calls": [
+          "sorted"
+        ],
+        "forbid_methods": [
+          "sort"
+        ]
+      },
+      "no_mutation": true,
+      "starter_code": "def ten_largest(S):\n    \"\"\"Return the ten largest values of S, largest first.\"\"\"\n    pass\n",
+      "hints": [
+        "Keep a list of at most ten 'best so far' values while scanning S once.",
+        "For each new value, insert it into the right place in that small list, then drop the smallest if the list has 11 items.",
+        "Inserting into a list of length 10 is O(1) work, so the scan is O(n). Remember duplicates can appear in the answer."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "expected": [
+            19,
+            18,
+            17,
+            16,
+            15,
+            14,
+            13,
+            12,
+            11,
+            10
+          ]
+        },
+        {
+          "args": [
+            [
+              5,
+              1,
+              9
+            ]
+          ],
+          "expected": [
+            9,
+            5,
+            1
+          ],
+          "edge": true
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": [],
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1,
+              7
+            ]
+          ],
+          "expected": [
+            7,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "args_expr": "[[(i * 7919) % 100003 for i in range(200000)]]",
+          "expected_expr": "sorted([(i * 7919) % 100003 for i in range(200000)], reverse=True)[:10]",
+          "description": "Performance test"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "title": "Starting diagnostic",
+  "description": "Ten quick questions, two per quest. Your answers decide where you start and which topics the tutor watches.",
+  "questions": [
+    {
+      "id": "D1",
+      "study_set_id": "python_primer",
+      "question": "What does this print?",
+      "options": [
+        {
+          "text": "[1, 2, 3]",
+          "misconception": "mutable_objects"
+        },
+        {
+          "text": "[1, 2, 3, 4]",
+          "misconception": null
+        },
+        {
+          "text": "An error",
+          "misconception": "mutable_objects"
+        },
+        {
+          "text": "None",
+          "misconception": "mutable_objects"
+        }
+      ],
+      "answer": 1,
+      "explanation": "a and b are two names for the same list, so appending through b changes a too.",
+      "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)"
+    },
+    {
+      "id": "D2",
+      "study_set_id": "python_primer",
+      "question": "Which values does range(2, 10, 3) produce?",
+      "options": [
+        {
+          "text": "3, 6, 9",
+          "misconception": "off_by_one"
+        },
+        {
+          "text": "2, 5, 8",
+          "misconception": null
+        },
+        {
+          "text": "2, 3, 4, ..., 9",
+          "misconception": "range_semantics"
+        },
+        {
+          "text": "2, 5, 8, 11",
+          "misconception": "off_by_one"
+        }
+      ],
+      "answer": 1,
+      "explanation": "range starts at 2, steps by 3, and stops before 10."
+    },
+    {
+      "id": "D3",
+      "study_set_id": "object_oriented",
+      "question": "Inside a class, why does a method usually refer to data as self._balance rather than _balance?",
+      "options": [
+        {
+          "text": "_balance would refer to a global variable shared by all objects, which is also fine",
+          "misconception": "self_and_attributes"
+        },
+        {
+          "text": "self is optional and only improves readability",
+          "misconception": "self_and_attributes"
+        },
+        {
+          "text": "self is the object the method was called on; its attributes live on it",
+          "misconception": null
+        },
+        {
+          "text": "self refers to the class itself, so all objects share _balance",
+          "misconception": "self_and_attributes"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Each object stores its own attributes; inside a method, self is that object."
+    },
+    {
+      "id": "D4",
+      "study_set_id": "object_oriented",
+      "question": "Which special method lets you write v + w for objects of your own class?",
+      "options": [
+        {
+          "text": "`__iadd__` only",
+          "misconception": "operator_overloading"
+        },
+        {
+          "text": "`__add__`",
+          "misconception": null
+        },
+        {
+          "text": "`__plus__`",
+          "misconception": "operator_overloading"
+        },
+        {
+          "text": "`__sum__`",
+          "misconception": "operator_overloading"
+        }
+      ],
+      "answer": 1,
+      "explanation": "The + operator calls __add__ on the left operand (and __radd__ on the right operand if that fails)."
+    },
+    {
+      "id": "D5",
+      "study_set_id": "algorithm_analysis",
+      "question": "What is the running time of this function for a list of length n?",
+      "options": [
+        {
+          "text": "O(n)",
+          "misconception": "nested_loops"
+        },
+        {
+          "text": "O(2n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(log n)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n²)",
+          "misconception": null
+        }
+      ],
+      "answer": 3,
+      "explanation": "Two nested loops over n elements perform n · n iterations.",
+      "code": "def pairs(S):\n    count = 0\n    for a in S:\n        for b in S:\n            if a < b:\n                count += 1\n    return count"
+    },
+    {
+      "id": "D6",
+      "study_set_id": "algorithm_analysis",
+      "question": "Binary search on a sorted list of n elements takes how many steps in the worst case, up to a constant?",
+      "options": [
+        {
+          "text": "1",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "log n",
+          "misconception": null
+        },
+        {
+          "text": "n",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "n / 2",
+          "misconception": "big_o_analysis"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Each step halves the remaining range, so about log₂ n steps are needed."
+    },
+    {
+      "id": "D7",
+      "study_set_id": "recursion",
+      "question": "What does f(4) return?",
+      "options": [
+        {
+          "text": "4",
+          "misconception": "recursion_trace"
+        },
+        {
+          "text": "10",
+          "misconception": null
+        },
+        {
+          "text": "It never stops",
+          "misconception": "missing_base_case"
+        },
+        {
+          "text": "24",
+          "misconception": "recursion_trace"
+        }
+      ],
+      "answer": 1,
+      "explanation": "f(4) = 4 + f(3) = 4 + 3 + 2 + 1 + 0 = 10.",
+      "code": "def f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)"
+    },
+    {
+      "id": "D8",
+      "study_set_id": "recursion",
+      "question": "Which ingredient must every correct recursive function have?",
+      "options": [
+        {
+          "text": "A base case that returns without recursing, reached by smaller and smaller calls",
+          "misconception": null
+        },
+        {
+          "text": "At least two recursive calls",
+          "misconception": "recursion_trace"
+        },
+        {
+          "text": "A loop inside the function",
+          "misconception": "recursion_trace"
+        },
+        {
+          "text": "A global counter of calls",
+          "misconception": "recursion_trace"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Without a reachable base case the calls never end and Python raises RecursionError."
+    },
+    {
+      "id": "D9",
+      "study_set_id": "stacks_queues_deques",
+      "question": "Push 1, push 2, push 3 on a stack, then pop twice. Which value is on top now?",
+      "options": [
+        {
+          "text": "1",
+          "misconception": null
+        },
+        {
+          "text": "3",
+          "misconception": "lifo_vs_fifo"
+        },
+        {
+          "text": "The stack is empty",
+          "misconception": "stack_tracing"
+        },
+        {
+          "text": "2",
+          "misconception": "stack_tracing"
+        }
+      ],
+      "answer": 0,
+      "explanation": "The pops remove 3, then 2; 1 remains on top."
+    },
+    {
+      "id": "D10",
+      "study_set_id": "stacks_queues_deques",
+      "question": "Which structure gives first-in, first-out (FIFO) order?",
+      "options": [
+        {
+          "text": "A Python set",
+          "misconception": "lifo_vs_fifo"
+        },
+        {
+          "text": "A recursion stack",
+          "misconception": "lifo_vs_fifo"
+        },
+        {
+          "text": "A stack",
+          "misconception": "lifo_vs_fifo"
+        },
+        {
+          "text": "A queue",
+          "misconception": null
+        }
+      ],
+      "answer": 3,
+      "explanation": "A queue removes elements in the order they arrived; a stack removes the most recent first."
+    }
+  ]
+}

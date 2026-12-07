@@ -1,0 +1,993 @@
+{
+  "study_set_id": "python_primer",
+  "order": 1,
+  "chapter": 1,
+  "title": "Python Primer",
+  "emoji": "🐍",
+  "summary": "Functions, loops, ranges, sequences, exceptions and comprehensions.",
+  "source": {
+    "book": "Data Structures and Algorithms in Python",
+    "authors": "Michael T. Goodrich, Roberto Tamassia, Michael H. Goldwasser",
+    "chapter": 1,
+    "section": "1.12 Exercises",
+    "note": "Exercise IDs refer to the textbook. Descriptions are concise paraphrases written for Python Quest, not verbatim textbook text."
+  },
+  "exercises": [
+    {
+      "id": "R-1.1",
+      "title": "Check Multiples",
+      "difficulty": "easy",
+      "concepts": [
+        "functions",
+        "arithmetic",
+        "conditionals"
+      ],
+      "function_name": "is_multiple",
+      "parameters": [
+        "n",
+        "m"
+      ],
+      "description": "Return True if integer n is a multiple of integer m, and False otherwise.",
+      "constraints": [
+        "m must be nonzero."
+      ],
+      "tests": [
+        {
+          "args": [
+            10,
+            5
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            10,
+            3
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            0,
+            5
+          ],
+          "expected": true,
+          "edge": true
+        },
+        {
+          "args": [
+            -12,
+            3
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            7,
+            -2
+          ],
+          "expected": false
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "Think about what it means for one number to divide another with nothing left over.",
+        "Python's % operator gives the remainder of a division.",
+        "Test your idea on 10 and 5, then on 10 and 3: what remainder do you get each time?"
+      ],
+      "starter_code": "def is_multiple(n, m):\n    \"\"\"Return True if integer n is a multiple of integer m, and False otherwise.\"\"\"\n    # your code here\n    pass\n"
+    },
+    {
+      "id": "R-1.2",
+      "title": "Check Even Numbers",
+      "difficulty": "easy",
+      "concepts": [
+        "functions",
+        "conditionals",
+        "integer operators"
+      ],
+      "function_name": "is_even",
+      "parameters": [
+        "k"
+      ],
+      "description": "Return True if integer k is even and False otherwise.",
+      "constraints": [
+        "Do not use multiplication, modulo, or division operators."
+      ],
+      "tests": [
+        {
+          "args": [
+            4
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            -6
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            -3
+          ],
+          "expected": false
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "Even numbers are exactly the ones whose last binary digit is 0.",
+        "Bitwise operators such as & are allowed, and so are + and -.",
+        "Try k & 1 on a few small numbers by hand. Negative numbers need a quick check too."
+      ],
+      "starter_code": "def is_even(k):\n    \"\"\"Return True if integer k is even and False otherwise.\"\"\"\n    # your code here\n    pass\n",
+      "rules": {
+        "forbid_operators": [
+          "*",
+          "/",
+          "//",
+          "%"
+        ]
+      }
+    },
+    {
+      "id": "R-1.3",
+      "title": "Find Minimum and Maximum",
+      "difficulty": "easy",
+      "concepts": [
+        "sequences",
+        "iteration",
+        "comparisons",
+        "tuples"
+      ],
+      "function_name": "minmax",
+      "parameters": [
+        "data"
+      ],
+      "description": "Return a tuple containing the smallest and largest values in a non-empty sequence.",
+      "constraints": [
+        "Do not use the built-in min() or max() functions.",
+        "The input contains at least one number."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              8,
+              2
+            ]
+          ],
+          "expected": [
+            1,
+            8
+          ]
+        },
+        {
+          "args": [
+            [
+              -5,
+              -2,
+              -9
+            ]
+          ],
+          "expected": [
+            -9,
+            -2
+          ]
+        },
+        {
+          "args": [
+            [
+              4
+            ]
+          ],
+          "expected": [
+            4,
+            4
+          ],
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              2.5,
+              1.2,
+              9.1
+            ]
+          ],
+          "expected": [
+            1.2,
+            9.1
+          ]
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "Keep two running values while you walk through the data once.",
+        "Initialize both running values from the first element, not from 0.",
+        "If every number is negative, what goes wrong when you start the maximum at 0?"
+      ],
+      "starter_code": "def minmax(data):\n    \"\"\"Return a tuple containing the smallest and largest values in a non-empty sequence.\"\"\"\n    # your code here\n    pass\n",
+      "rules": {
+        "forbid_calls": [
+          "min",
+          "max",
+          "sorted"
+        ]
+      }
+    },
+    {
+      "id": "R-1.4",
+      "title": "Sum of Squares",
+      "difficulty": "easy",
+      "concepts": [
+        "loops",
+        "range",
+        "arithmetic"
+      ],
+      "function_name": "sum_of_squares",
+      "parameters": [
+        "n"
+      ],
+      "description": "For a positive integer n, return the sum of the squares of all positive integers strictly smaller than n.",
+      "constraints": [
+        "n is a positive integer."
+      ],
+      "tests": [
+        {
+          "args": [
+            1
+          ],
+          "expected": 0,
+          "edge": true
+        },
+        {
+          "args": [
+            2
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            4
+          ],
+          "expected": 14
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 30
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": 285
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "'Smaller than n' means n itself is not included.",
+        "range(a, b) stops before b; check which numbers your loop really visits.",
+        "Write out the terms for n = 4 by hand (1 + 4 + 9) and compare with your loop."
+      ],
+      "starter_code": "def sum_of_squares(n):\n    \"\"\"For a positive integer n, return the sum of the squares of all positive integers strictly smaller than n.\"\"\"\n    # your code here\n    pass\n"
+    },
+    {
+      "id": "R-1.6",
+      "title": "Sum of Odd Squares",
+      "difficulty": "easy",
+      "concepts": [
+        "loops",
+        "conditionals",
+        "range",
+        "arithmetic"
+      ],
+      "function_name": "sum_of_odd_squares",
+      "parameters": [
+        "n"
+      ],
+      "description": "For a positive integer n, return the sum of the squares of all positive odd integers strictly smaller than n.",
+      "constraints": [
+        "n is a positive integer."
+      ],
+      "tests": [
+        {
+          "args": [
+            1
+          ],
+          "expected": 0,
+          "edge": true
+        },
+        {
+          "args": [
+            2
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            8
+          ],
+          "expected": 84
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": 165
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "Only odd numbers contribute, and n itself is excluded.",
+        "range can take a step argument, or you can filter with a condition.",
+        "Trace n = 5: the terms should be 1 and 9 only."
+      ],
+      "starter_code": "def sum_of_odd_squares(n):\n    \"\"\"For a positive integer n, return the sum of the squares of all positive odd integers strictly smaller than n.\"\"\"\n    # your code here\n    pass\n"
+    },
+    {
+      "id": "R-1.11",
+      "title": "Powers of Two",
+      "difficulty": "easy",
+      "concepts": [
+        "list comprehensions",
+        "range",
+        "exponentiation"
+      ],
+      "function_name": "powers_of_two",
+      "parameters": [],
+      "description": "Use list-comprehension syntax to produce the sequence [1, 2, 4, 8, 16, 32, 64, 128, 256].",
+      "constraints": [
+        "The solution should use a list comprehension."
+      ],
+      "tests": [
+        {
+          "args": [],
+          "expected": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ]
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "Each value is 2 raised to some power.",
+        "A list comprehension has the form [expression for k in range(...)].",
+        "How many values are in the list, and what exponent does the first one use?"
+      ],
+      "starter_code": "def powers_of_two():\n    \"\"\"Use list-comprehension syntax to produce the sequence [1, 2, 4, 8, 16, 32, 64, 128, 256].\"\"\"\n    # your code here\n    pass\n",
+      "rules": {
+        "require_comprehension": true
+      }
+    },
+    {
+      "id": "R-1.12",
+      "title": "Your Own choice()",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "randomness",
+        "indexing",
+        "range"
+      ],
+      "function_name": "my_choice",
+      "parameters": [
+        "data"
+      ],
+      "description": "Return a random element of a non-empty sequence, using only random.randrange as the source of randomness.",
+      "constraints": [
+        "Do not use random.choice."
+      ],
+      "rules": {
+        "require_names": [
+          "randrange"
+        ],
+        "forbid_methods": [
+          "choice"
+        ]
+      },
+      "starter_code": "from random import randrange\n\n\ndef my_choice(data):\n    \"\"\"Return a random element of the non-empty sequence data.\"\"\"\n    # your code here\n    pass\n",
+      "hints": [
+        "A random element is the element at a random valid index.",
+        "randrange(n) returns an integer from 0 up to n - 1.",
+        "Check that every element can be chosen, including the last one."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              7
+            ]
+          ],
+          "expected": 7,
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ],
+          "check": "result in ['a', 'b', 'c']",
+          "check_description": "one of 'a', 'b', 'c'"
+        },
+        {
+          "setup": "seen = set(my_choice([1, 2, 3, 4]) for _ in range(300))",
+          "expr": "sorted(seen)",
+          "expected": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Over 300 calls, every element should be picked at least once."
+        }
+      ]
+    },
+    {
+      "id": "C-1.13",
+      "title": "Reverse a List",
+      "difficulty": "medium",
+      "concepts": [
+        "lists",
+        "indexing",
+        "iteration",
+        "algorithm design"
+      ],
+      "function_name": "reverse_list",
+      "parameters": [
+        "data"
+      ],
+      "description": "Return a new list containing the integers of the given list in the opposite order.",
+      "constraints": [
+        "Return a new list and leave the input list unchanged.",
+        "Do not use reversed(), .reverse(), or slicing with a negative step."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": [
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              7
+            ]
+          ],
+          "expected": [
+            7
+          ],
+          "edge": true
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": [],
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              -1,
+              0,
+              5
+            ]
+          ],
+          "expected": [
+            5,
+            0,
+            -1
+          ]
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "You can build a new list by reading the original from the end toward the front.",
+        "Indices of a list of length n run from 0 to n - 1.",
+        "Make sure an empty list and a one-element list both work, and that the input is not changed."
+      ],
+      "starter_code": "def reverse_list(data):\n    \"\"\"Return the integers in a list in the opposite order. Also be prepared to explain the algorithm in pseudocode and compare it with a Python implementation.\"\"\"\n    # your code here\n    pass\n",
+      "no_mutation": true,
+      "rules": {
+        "forbid_calls": [
+          "reversed"
+        ],
+        "forbid_methods": [
+          "reverse"
+        ],
+        "forbid_slicing": true
+      }
+    },
+    {
+      "id": "C-1.15",
+      "title": "Check Distinct Values",
+      "difficulty": "medium",
+      "concepts": [
+        "sequences",
+        "loops",
+        "comparisons",
+        "sets"
+      ],
+      "function_name": "all_distinct",
+      "parameters": [
+        "data"
+      ],
+      "description": "Return True if every value in the sequence is different from every other value; otherwise return False.",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": true,
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              5
+            ]
+          ],
+          "expected": true,
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ],
+          "expected": true
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "Compare values against each other, or remember which values you have already seen.",
+        "A set is a fast way to remember what you have seen.",
+        "What should happen for an empty sequence? There are no duplicates in it."
+      ],
+      "starter_code": "def all_distinct(data):\n    \"\"\"Return True if every value in the sequence is different from every other value; otherwise return False.\"\"\"\n    # your code here\n    pass\n"
+    },
+    {
+      "id": "C-1.14",
+      "title": "Odd Product Pair",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "nested loops",
+        "sequences",
+        "parity"
+      ],
+      "function_name": "has_odd_product_pair",
+      "parameters": [
+        "data"
+      ],
+      "description": "Return True if the sequence contains two values at different positions whose product is odd, and False otherwise.",
+      "constraints": [
+        "The two values must come from different positions (they may be equal in value)."
+      ],
+      "starter_code": "def has_odd_product_pair(data):\n    \"\"\"Is there a distinct pair whose product is odd?\"\"\"\n    # your code here\n    pass\n",
+      "hints": [
+        "A product is odd only when both factors are odd.",
+        "So the question becomes: how many odd values are there?",
+        "Check [3] (a single odd value) and [3, 3] (two odd values at different positions)."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              2,
+              4,
+              6,
+              7
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            [
+              3
+            ]
+          ],
+          "expected": false,
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              3,
+              3
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": false,
+          "edge": true
+        }
+      ]
+    },
+    {
+      "id": "C-1.17",
+      "title": "Does This scale() Work?",
+      "type": "mcq",
+      "difficulty": "medium",
+      "concepts": [
+        "mutable objects",
+        "aliasing",
+        "loops"
+      ],
+      "question": "A function tries to multiply every element of a list in place like this. After calling scale(nums, 2) on nums = [1, 2, 3], what does nums contain?",
+      "code": "def scale(data, factor):\n    for val in data:\n        val *= factor",
+      "options": [
+        {
+          "text": "[1, 2, 3]: the loop variable is rebound to new int objects, the list is never modified",
+          "misconception": null
+        },
+        {
+          "text": "[2, 4, 6], because lists are passed by reference",
+          "misconception": "mutable_objects"
+        },
+        {
+          "text": "[2, 4, 6]: val refers to each list element, so changing val changes the list",
+          "misconception": "mutable_objects"
+        },
+        {
+          "text": "It raises a TypeError because ints are immutable",
+          "misconception": "types"
+        }
+      ],
+      "answer": 0,
+      "explanation": "val is a local name bound to each element in turn. val *= factor creates a new int and rebinds val; the list still refers to the old ints. To change the list you must assign through an index: data[j] *= factor."
+    },
+    {
+      "id": "C-1.23",
+      "title": "Handle an Invalid List Index",
+      "difficulty": "medium",
+      "concepts": [
+        "lists",
+        "indexing",
+        "exceptions",
+        "try-except"
+      ],
+      "function_name": "safe_list_assignment",
+      "parameters": [
+        "data",
+        "index",
+        "value"
+      ],
+      "description": "Attempt to assign value to data[index]. If the index is out of bounds, catch the resulting exception and return the exact message: Don't try buffer overflow attacks in Python!",
+      "constraints": [
+        "Return the modified list when assignment succeeds.",
+        "Return the specified error message when an IndexError occurs.",
+        "A valid negative index is allowed."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            1,
+            9
+          ],
+          "expected": [
+            1,
+            9,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            5,
+            9
+          ],
+          "expected": "Don't try buffer overflow attacks in Python!"
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            -1,
+            9
+          ],
+          "expected": [
+            1,
+            2,
+            9
+          ]
+        },
+        {
+          "args": [
+            [],
+            0,
+            9
+          ],
+          "expected": "Don't try buffer overflow attacks in Python!",
+          "edge": true
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "Wrap only the risky assignment in a try block.",
+        "An out-of-range index raises IndexError.",
+        "Remember to return the list after a successful assignment, and return the exact message otherwise."
+      ],
+      "starter_code": "def safe_list_assignment(data, index, value):\n    \"\"\"Attempt to assign value to data[index]. If the index is out of bounds, catch the resulting exception and return the exact message: Don't try buffer overflow attacks in Python!\"\"\"\n    # your code here\n    pass\n",
+      "no_mutation": false
+    },
+    {
+      "id": "C-1.24",
+      "title": "Count Vowels",
+      "difficulty": "easy",
+      "concepts": [
+        "strings",
+        "iteration",
+        "conditionals"
+      ],
+      "function_name": "count_vowels",
+      "parameters": [
+        "text"
+      ],
+      "description": "Return the number of vowels in a character string.",
+      "constraints": [
+        "For this study set, count a, e, i, o, and u in either uppercase or lowercase."
+      ],
+      "tests": [
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            "AEIOU"
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            "rhythm"
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": 0,
+          "edge": true
+        },
+        {
+          "args": [
+            "Python Quest"
+          ],
+          "expected": 3
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "Walk through each character and decide whether it is a vowel.",
+        "Upper-case vowels count too; .lower() can help.",
+        "Check your answer on the empty string and on a word with no vowels."
+      ],
+      "starter_code": "def count_vowels(text):\n    \"\"\"Return the number of vowels in a character string.\"\"\"\n    # your code here\n    pass\n"
+    },
+    {
+      "id": "C-1.25",
+      "title": "Remove Punctuation",
+      "difficulty": "medium",
+      "concepts": [
+        "strings",
+        "iteration",
+        "character filtering"
+      ],
+      "function_name": "remove_punctuation",
+      "parameters": [
+        "text"
+      ],
+      "description": "Return a copy of a sentence with all punctuation characters removed.",
+      "tests": [
+        {
+          "args": [
+            "Let's try, Mike."
+          ],
+          "expected": "Lets try Mike"
+        },
+        {
+          "args": [
+            "Hello, world!!!"
+          ],
+          "expected": "Hello world"
+        },
+        {
+          "args": [
+            "No punctuation"
+          ],
+          "expected": "No punctuation"
+        },
+        {
+          "args": [
+            "Wait... what?!"
+          ],
+          "expected": "Wait what"
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "Build a new string out of the characters you want to keep.",
+        "The string module has a constant listing ASCII punctuation characters.",
+        "Notice that spaces are kept; only punctuation is removed."
+      ],
+      "starter_code": "def remove_punctuation(text):\n    \"\"\"Return a copy of a sentence with all punctuation characters removed.\"\"\"\n    # your code here\n    pass\n",
+      "constraints": [
+        "Treat the characters in string.punctuation (standard ASCII punctuation) as punctuation."
+      ]
+    },
+    {
+      "id": "C-1.20",
+      "title": "Implement Shuffle",
+      "difficulty": "hard",
+      "concepts": [
+        "lists",
+        "randomness",
+        "algorithms",
+        "in-place mutation"
+      ],
+      "function_name": "shuffle",
+      "parameters": [
+        "data"
+      ],
+      "description": "Implement a function that randomly reorders the elements of a list in place, using only the random module's randint(a, b) function as the random-number primitive.",
+      "constraints": [
+        "The function should modify the input list in place, like random.shuffle().",
+        "A shuffled list may coincidentally have the same order as the original."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1
+            ]
+          ],
+          "check": "result is None and args[0] == [1]",
+          "check_description": "the list [1] unchanged, and None returned",
+          "edge": true
+        },
+        {
+          "args": [
+            []
+          ],
+          "check": "result is None and args[0] == []",
+          "check_description": "an empty list unchanged, and None returned",
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "check": "result is None and sorted(args[0]) == [1, 2, 3, 4, 5]",
+          "check_description": "the same five values in some order, changed in place, None returned"
+        },
+        {
+          "setup": "seen = set()\nfor _ in range(400):\n    d = [1, 2, 3]\n    shuffle(d)\n    seen.add(tuple(d))",
+          "expr": "len(seen)",
+          "expected": 6,
+          "description": "Over 400 shuffles of [1, 2, 3], all 6 orders should appear."
+        }
+      ],
+      "type": "code",
+      "hints": [
+        "One classic approach walks from the end of the list and swaps each position with a random earlier (or equal) position.",
+        "randint(a, b) includes both endpoints.",
+        "Your function should change the list it receives and return None, just like random.shuffle."
+      ],
+      "starter_code": "from random import randint\n\n\ndef shuffle(data):\n    \"\"\"Randomly reorder the list data in place using only randint.\"\"\"\n    # your code here\n    pass\n",
+      "rules": {
+        "require_names": [
+          "randint"
+        ],
+        "forbid_methods": [
+          "shuffle",
+          "sample"
+        ]
+      }
+    }
+  ]
+}

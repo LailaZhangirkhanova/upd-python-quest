@@ -1,0 +1,868 @@
+{
+  "study_set_id": "stacks_queues_deques",
+  "order": 5,
+  "chapter": 6,
+  "title": "Stacks, Queues & Deques",
+  "emoji": "📚",
+  "summary": "LIFO and FIFO structures, circular arrays, adapters and stack-based algorithms.",
+  "source": {
+    "book": "Data Structures and Algorithms in Python",
+    "authors": "Michael T. Goodrich, Roberto Tamassia, Michael H. Goldwasser",
+    "chapter": 6,
+    "section": "6.4 Exercises",
+    "note": "Exercise IDs refer to the textbook. Descriptions are concise paraphrases written for Python Quest, not verbatim textbook text."
+  },
+  "exercises": [
+    {
+      "id": "R-6.1",
+      "title": "Trace the Stack",
+      "type": "mcq",
+      "difficulty": "easy",
+      "concepts": [
+        "stacks",
+        "LIFO",
+        "tracing"
+      ],
+      "question": "Starting from an empty stack, these operations run: push(5), push(3), pop(), push(2), push(8), pop(), pop(), push(9), push(1), pop(), push(7), push(6), pop(), pop(), push(4), pop(), pop(). Which values do the pop() calls return, in order?",
+      "options": [
+        {
+          "text": "5, 3, 2, 8, 9, 1, 7, 6",
+          "misconception": "lifo_vs_fifo"
+        },
+        {
+          "text": "3, 8, 2, 1, 6, 7, 9, 4",
+          "misconception": "stack_tracing"
+        },
+        {
+          "text": "3, 2, 8, 1, 7, 6, 4, 9",
+          "misconception": "stack_tracing"
+        },
+        {
+          "text": "3, 8, 2, 1, 6, 7, 4, 9",
+          "misconception": null
+        }
+      ],
+      "answer": 3,
+      "explanation": "A stack returns the most recently pushed element still present. Tracing carefully gives 3, 8, 2, 1, 6, 7, 4, 9. The second option is the FIFO (queue) order."
+    },
+    {
+      "id": "R-6.2",
+      "title": "Stack Size Bookkeeping",
+      "type": "mcq",
+      "difficulty": "easy",
+      "concepts": [
+        "stacks",
+        "exceptions"
+      ],
+      "question": "An initially empty stack has executed 25 push operations, 12 top operations, and 10 pop operations, 3 of which raised Empty errors that were caught and ignored. What is its size now?",
+      "options": [
+        {
+          "text": "18",
+          "misconception": null
+        },
+        {
+          "text": "3",
+          "misconception": "stack_tracing"
+        },
+        {
+          "text": "15",
+          "misconception": "failed_operations"
+        },
+        {
+          "text": "6",
+          "misconception": "stack_tracing"
+        }
+      ],
+      "answer": 0,
+      "explanation": "top() never changes the size. Only 10 - 3 = 7 pops actually removed something, so the size is 25 - 7 = 18."
+    },
+    {
+      "id": "R-6.7",
+      "title": "Trace the Queue",
+      "type": "mcq",
+      "difficulty": "easy",
+      "concepts": [
+        "queues",
+        "FIFO",
+        "tracing"
+      ],
+      "question": "Starting from an empty queue: enqueue(5), enqueue(3), dequeue(), enqueue(2), enqueue(8), dequeue(), dequeue(), enqueue(9), enqueue(1), dequeue(), enqueue(7), enqueue(6), dequeue(), dequeue(), enqueue(4), dequeue(), dequeue(). Which values do the dequeue() calls return, in order?",
+      "options": [
+        {
+          "text": "5, 2, 3, 8, 9, 1, 7, 6",
+          "misconception": "queue_tracing"
+        },
+        {
+          "text": "5, 3, 8, 2, 9, 1, 6, 7",
+          "misconception": "queue_tracing"
+        },
+        {
+          "text": "5, 3, 2, 8, 9, 1, 7, 6",
+          "misconception": null
+        },
+        {
+          "text": "3, 8, 2, 1, 6, 7, 4, 9",
+          "misconception": "lifo_vs_fifo"
+        }
+      ],
+      "answer": 2,
+      "explanation": "A queue returns elements in the order they arrived: 5, 3, 2, 8, 9, 1, 7, 6. The second option is the stack (LIFO) answer."
+    },
+    {
+      "id": "R-6.8",
+      "title": "Queue Size Bookkeeping",
+      "type": "mcq",
+      "difficulty": "easy",
+      "concepts": [
+        "queues",
+        "exceptions"
+      ],
+      "question": "An initially empty queue has executed 32 enqueue operations, 10 first operations and 15 dequeue operations, 5 of which raised Empty errors that were caught and ignored. What is its size now?",
+      "options": [
+        {
+          "text": "17",
+          "misconception": "failed_operations"
+        },
+        {
+          "text": "12",
+          "misconception": "failed_operations"
+        },
+        {
+          "text": "7",
+          "misconception": "queue_tracing"
+        },
+        {
+          "text": "22",
+          "misconception": null
+        }
+      ],
+      "answer": 3,
+      "explanation": "first() does not change the size, and only 15 - 5 = 10 dequeues succeeded: 32 - 10 = 22."
+    },
+    {
+      "id": "R-6.3",
+      "title": "Transfer Between Stacks",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "stacks",
+        "loops"
+      ],
+      "function_name": "transfer",
+      "parameters": [
+        "S",
+        "T"
+      ],
+      "description": "Move every element of stack S onto stack T, so that the element on top of S is the first one pushed onto T and the bottom element of S ends up on top of T. S ends up empty.",
+      "provided": "Empty, ArrayStack and ArrayQueue (the textbook-style classes) are already loaded for you.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n\n\nclass ArrayStack:\n    \"\"\"LIFO stack that stores its elements in a Python list (Section 6.1.2).\"\"\"\n\n    def __init__(self):\n        self._data = []\n\n    def __len__(self):\n        return len(self._data)\n\n    def is_empty(self):\n        return len(self._data) == 0\n\n    def push(self, e):\n        self._data.append(e)\n\n    def top(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data[-1]\n\n    def pop(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data.pop()\n\n\nclass ArrayQueue:\n    \"\"\"FIFO queue that uses a Python list as a circular array (Section 6.2.2).\"\"\"\n\n    DEFAULT_CAPACITY = 10\n\n    def __init__(self):\n        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY\n        self._size = 0\n        self._front = 0\n\n    def __len__(self):\n        return self._size\n\n    def is_empty(self):\n        return self._size == 0\n\n    def first(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        return self._data[self._front]\n\n    def dequeue(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        answer = self._data[self._front]\n        self._data[self._front] = None\n        self._front = (self._front + 1) % len(self._data)\n        self._size -= 1\n        return answer\n\n    def enqueue(self, e):\n        if self._size == len(self._data):\n            self._resize(2 * len(self._data))\n        avail = (self._front + self._size) % len(self._data)\n        self._data[avail] = e\n        self._size += 1\n\n    def _resize(self, cap):\n        old = self._data\n        self._data = [None] * cap\n        walk = self._front\n        for k in range(self._size):\n            self._data[k] = old[walk]\n            walk = (walk + 1) % len(old)\n        self._front = 0\n",
+      "starter_code": "def transfer(S, T):\n    \"\"\"Move all elements of stack S onto stack T.\"\"\"\n    pass\n",
+      "hints": [
+        "Popping S gives you its elements from top to bottom.",
+        "Push each popped element onto T straight away.",
+        "Loop while S is not empty; is_empty() is safer than counting."
+      ],
+      "tests": [
+        {
+          "setup": "def stack_of(values):\n    s = ArrayStack()\n    for v in values:\n        s.push(v)\n    return s\ndef drain(s):\n    out = []\n    while not s.is_empty():\n        out.append(s.pop())\n    return out\nS = stack_of([1, 2, 3])\nT = ArrayStack()\ntransfer(S, T)",
+          "expr": "(len(S), drain(T))",
+          "expected": [
+            0,
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "description": "S held 1, 2, 3 (3 on top); afterwards T should have 1 on top."
+        },
+        {
+          "setup": "def stack_of(values):\n    s = ArrayStack()\n    for v in values:\n        s.push(v)\n    return s\ndef drain(s):\n    out = []\n    while not s.is_empty():\n        out.append(s.pop())\n    return out\nS = stack_of(['a'])\nT = stack_of(['x', 'y'])\ntransfer(S, T)",
+          "expr": "drain(T)",
+          "expected": [
+            "a",
+            "y",
+            "x"
+          ]
+        },
+        {
+          "setup": "def stack_of(values):\n    s = ArrayStack()\n    for v in values:\n        s.push(v)\n    return s\ndef drain(s):\n    out = []\n    while not s.is_empty():\n        out.append(s.pop())\n    return out\nS = ArrayStack()\nT = stack_of([5])\ntransfer(S, T)",
+          "expr": "drain(T)",
+          "expected": [
+            5
+          ],
+          "edge": true
+        }
+      ]
+    },
+    {
+      "id": "R-6.4",
+      "title": "Empty a Stack Recursively",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "stacks",
+        "recursion",
+        "base case"
+      ],
+      "function_name": "clear_stack",
+      "parameters": [
+        "S"
+      ],
+      "description": "Remove all elements from stack S using recursion (no loops).",
+      "provided": "Empty, ArrayStack and ArrayQueue (the textbook-style classes) are already loaded for you.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n\n\nclass ArrayStack:\n    \"\"\"LIFO stack that stores its elements in a Python list (Section 6.1.2).\"\"\"\n\n    def __init__(self):\n        self._data = []\n\n    def __len__(self):\n        return len(self._data)\n\n    def is_empty(self):\n        return len(self._data) == 0\n\n    def push(self, e):\n        self._data.append(e)\n\n    def top(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data[-1]\n\n    def pop(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data.pop()\n\n\nclass ArrayQueue:\n    \"\"\"FIFO queue that uses a Python list as a circular array (Section 6.2.2).\"\"\"\n\n    DEFAULT_CAPACITY = 10\n\n    def __init__(self):\n        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY\n        self._size = 0\n        self._front = 0\n\n    def __len__(self):\n        return self._size\n\n    def is_empty(self):\n        return self._size == 0\n\n    def first(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        return self._data[self._front]\n\n    def dequeue(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        answer = self._data[self._front]\n        self._data[self._front] = None\n        self._front = (self._front + 1) % len(self._data)\n        self._size -= 1\n        return answer\n\n    def enqueue(self, e):\n        if self._size == len(self._data):\n            self._resize(2 * len(self._data))\n        avail = (self._front + self._size) % len(self._data)\n        self._data[avail] = e\n        self._size += 1\n\n    def _resize(self, cap):\n        old = self._data\n        self._data = [None] * cap\n        walk = self._front\n        for k in range(self._size):\n            self._data[k] = old[walk]\n            walk = (walk + 1) % len(old)\n        self._front = 0\n",
+      "rules": {
+        "require_recursion": true,
+        "forbid_loops": true
+      },
+      "starter_code": "def clear_stack(S):\n    \"\"\"Remove every element of S, recursively.\"\"\"\n    pass\n",
+      "hints": [
+        "Removing everything = removing one element, then removing everything else.",
+        "The base case is an empty stack: nothing to do.",
+        "Calling pop() on an empty stack raises Empty, so check is_empty() first."
+      ],
+      "tests": [
+        {
+          "setup": "def stack_of(values):\n    s = ArrayStack()\n    for v in values:\n        s.push(v)\n    return s\ndef drain(s):\n    out = []\n    while not s.is_empty():\n        out.append(s.pop())\n    return out\nS = stack_of([1, 2, 3, 4])\nclear_stack(S)",
+          "expr": "len(S)",
+          "expected": 0
+        },
+        {
+          "setup": "def stack_of(values):\n    s = ArrayStack()\n    for v in values:\n        s.push(v)\n    return s\ndef drain(s):\n    out = []\n    while not s.is_empty():\n        out.append(s.pop())\n    return out\nS = ArrayStack()\nclear_stack(S)",
+          "expr": "len(S)",
+          "expected": 0,
+          "edge": true
+        },
+        {
+          "setup": "def stack_of(values):\n    s = ArrayStack()\n    for v in values:\n        s.push(v)\n    return s\ndef drain(s):\n    out = []\n    while not s.is_empty():\n        out.append(s.pop())\n    return out\nS = stack_of(list(range(300)))\nclear_stack(S)",
+          "expr": "S.is_empty()",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "R-6.5",
+      "title": "Reverse a List with a Stack",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "stacks",
+        "lists",
+        "in-place mutation"
+      ],
+      "function_name": "reverse_with_stack",
+      "parameters": [
+        "data"
+      ],
+      "description": "Reverse the list data in place by pushing all its elements onto an ArrayStack and then writing them back into the list. Return None.",
+      "provided": "Empty, ArrayStack and ArrayQueue (the textbook-style classes) are already loaded for you.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n\n\nclass ArrayStack:\n    \"\"\"LIFO stack that stores its elements in a Python list (Section 6.1.2).\"\"\"\n\n    def __init__(self):\n        self._data = []\n\n    def __len__(self):\n        return len(self._data)\n\n    def is_empty(self):\n        return len(self._data) == 0\n\n    def push(self, e):\n        self._data.append(e)\n\n    def top(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data[-1]\n\n    def pop(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data.pop()\n\n\nclass ArrayQueue:\n    \"\"\"FIFO queue that uses a Python list as a circular array (Section 6.2.2).\"\"\"\n\n    DEFAULT_CAPACITY = 10\n\n    def __init__(self):\n        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY\n        self._size = 0\n        self._front = 0\n\n    def __len__(self):\n        return self._size\n\n    def is_empty(self):\n        return self._size == 0\n\n    def first(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        return self._data[self._front]\n\n    def dequeue(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        answer = self._data[self._front]\n        self._data[self._front] = None\n        self._front = (self._front + 1) % len(self._data)\n        self._size -= 1\n        return answer\n\n    def enqueue(self, e):\n        if self._size == len(self._data):\n            self._resize(2 * len(self._data))\n        avail = (self._front + self._size) % len(self._data)\n        self._data[avail] = e\n        self._size += 1\n\n    def _resize(self, cap):\n        old = self._data\n        self._data = [None] * cap\n        walk = self._front\n        for k in range(self._size):\n            self._data[k] = old[walk]\n            walk = (walk + 1) % len(old)\n        self._front = 0\n",
+      "rules": {
+        "forbid_calls": [
+          "reversed"
+        ],
+        "forbid_methods": [
+          "reverse"
+        ],
+        "forbid_reverse_slice": true,
+        "require_names": [
+          "ArrayStack"
+        ]
+      },
+      "starter_code": "def reverse_with_stack(data):\n    \"\"\"Reverse data in place using an ArrayStack.\"\"\"\n    pass\n",
+      "hints": [
+        "Pushing then popping returns elements in the opposite order.",
+        "First push every element; then, for each index j from 0 upward, set data[j] to the next popped value.",
+        "Assign through indexes (data[j] = ...) so the caller's list changes; rebinding data = [...] would not."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": null,
+          "expected_args": [
+            [
+              4,
+              3,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              "x"
+            ]
+          ],
+          "expected": null,
+          "expected_args": [
+            [
+              "x"
+            ]
+          ],
+          "edge": true
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": null,
+          "expected_args": [
+            []
+          ],
+          "edge": true
+        }
+      ]
+    },
+    {
+      "id": "Sec-6.1.4",
+      "title": "Matching Delimiters",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "stacks",
+        "strings",
+        "parsing"
+      ],
+      "function_name": "is_matched",
+      "parameters": [
+        "expr"
+      ],
+      "description": "Return True if every opening delimiter (, [ or { in expr has a matching closing delimiter of the same type in the correct order, and False otherwise. Other characters are ignored.",
+      "provided": "Empty, ArrayStack and ArrayQueue (the textbook-style classes) are already loaded for you.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n\n\nclass ArrayStack:\n    \"\"\"LIFO stack that stores its elements in a Python list (Section 6.1.2).\"\"\"\n\n    def __init__(self):\n        self._data = []\n\n    def __len__(self):\n        return len(self._data)\n\n    def is_empty(self):\n        return len(self._data) == 0\n\n    def push(self, e):\n        self._data.append(e)\n\n    def top(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data[-1]\n\n    def pop(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data.pop()\n\n\nclass ArrayQueue:\n    \"\"\"FIFO queue that uses a Python list as a circular array (Section 6.2.2).\"\"\"\n\n    DEFAULT_CAPACITY = 10\n\n    def __init__(self):\n        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY\n        self._size = 0\n        self._front = 0\n\n    def __len__(self):\n        return self._size\n\n    def is_empty(self):\n        return self._size == 0\n\n    def first(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        return self._data[self._front]\n\n    def dequeue(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        answer = self._data[self._front]\n        self._data[self._front] = None\n        self._front = (self._front + 1) % len(self._data)\n        self._size -= 1\n        return answer\n\n    def enqueue(self, e):\n        if self._size == len(self._data):\n            self._resize(2 * len(self._data))\n        avail = (self._front + self._size) % len(self._data)\n        self._data[avail] = e\n        self._size += 1\n\n    def _resize(self, cap):\n        old = self._data\n        self._data = [None] * cap\n        walk = self._front\n        for k in range(self._size):\n            self._data[k] = old[walk]\n            walk = (walk + 1) % len(old)\n        self._front = 0\n",
+      "starter_code": "def is_matched(expr):\n    \"\"\"Return True if all delimiters in expr are properly matched.\"\"\"\n    pass\n",
+      "hints": [
+        "Remember each opener until you see its closer; the most recent opener must close first.",
+        "Push openers onto a stack. On a closer, the stack must be non-empty and its top must be the matching opener.",
+        "At the end the stack must be empty: '((' is not matched even though no closer was wrong."
+      ],
+      "tests": [
+        {
+          "args": [
+            "[(5+x)-(y+z)]"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "{[(])}"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "(("
+          ],
+          "expected": false,
+          "edge": true
+        },
+        {
+          "args": [
+            ")("
+          ],
+          "expected": false,
+          "edge": true
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": true,
+          "edge": true
+        },
+        {
+          "args": [
+            "{ab[c(d)e]f}"
+          ],
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C-6.19",
+      "title": "HTML Tags with Attributes",
+      "type": "code",
+      "difficulty": "hard",
+      "concepts": [
+        "stacks",
+        "strings",
+        "parsing"
+      ],
+      "function_name": "is_matched_html",
+      "parameters": [
+        "raw"
+      ],
+      "description": "Return True if every HTML opening tag in raw is closed by a matching closing tag in the right order. Opening tags may include attributes, as in <table border=\"3\" cellpadding=\"5\">; only the tag name (the text before the first space) matters.",
+      "provided": "Empty, ArrayStack and ArrayQueue (the textbook-style classes) are already loaded for you.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n\n\nclass ArrayStack:\n    \"\"\"LIFO stack that stores its elements in a Python list (Section 6.1.2).\"\"\"\n\n    def __init__(self):\n        self._data = []\n\n    def __len__(self):\n        return len(self._data)\n\n    def is_empty(self):\n        return len(self._data) == 0\n\n    def push(self, e):\n        self._data.append(e)\n\n    def top(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data[-1]\n\n    def pop(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data.pop()\n\n\nclass ArrayQueue:\n    \"\"\"FIFO queue that uses a Python list as a circular array (Section 6.2.2).\"\"\"\n\n    DEFAULT_CAPACITY = 10\n\n    def __init__(self):\n        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY\n        self._size = 0\n        self._front = 0\n\n    def __len__(self):\n        return self._size\n\n    def is_empty(self):\n        return self._size == 0\n\n    def first(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        return self._data[self._front]\n\n    def dequeue(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        answer = self._data[self._front]\n        self._data[self._front] = None\n        self._front = (self._front + 1) % len(self._data)\n        self._size -= 1\n        return answer\n\n    def enqueue(self, e):\n        if self._size == len(self._data):\n            self._resize(2 * len(self._data))\n        avail = (self._front + self._size) % len(self._data)\n        self._data[avail] = e\n        self._size += 1\n\n    def _resize(self, cap):\n        old = self._data\n        self._data = [None] * cap\n        walk = self._front\n        for k in range(self._size):\n            self._data[k] = old[walk]\n            walk = (walk + 1) % len(old)\n        self._front = 0\n",
+      "starter_code": "def is_matched_html(raw):\n    \"\"\"Return True if all HTML tags in raw are properly matched.\"\"\"\n    pass\n",
+      "hints": [
+        "Find each tag with raw.find('<', start) and raw.find('>', ...).",
+        "Inside a tag, the name is everything up to the first space: tag.split()[0] or tag.split(' ')[0].",
+        "A tag starting with '/' is a closing tag; compare its name (without the '/') with the top of the stack. Also handle a '<' with no '>' after it."
+      ],
+      "tests": [
+        {
+          "args": [
+            "<body><p>Hi</p></body>"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "<table border=\"3\" cellpadding=\"5\"><tr><td>x</td></tr></table>"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "<a href=\"x\"><b>bold</a></b>"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "<p class=\"intro\">text"
+          ],
+          "expected": false,
+          "edge": true
+        },
+        {
+          "args": [
+            "no tags at all"
+          ],
+          "expected": true,
+          "edge": true
+        }
+      ]
+    },
+    {
+      "id": "C-6.22",
+      "title": "Evaluate Postfix Expressions",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "stacks",
+        "parsing",
+        "arithmetic"
+      ],
+      "function_name": "eval_postfix",
+      "parameters": [
+        "expr"
+      ],
+      "description": "Evaluate an arithmetic expression in postfix notation, without recursion. Tokens are separated by spaces; operands are numbers and the operators are +, -, * and / (true division). For example '5 2 + 8 3 - * 4 /' is 8.75. This also covers project P-6.34.",
+      "provided": "Empty, ArrayStack and ArrayQueue (the textbook-style classes) are already loaded for you.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n\n\nclass ArrayStack:\n    \"\"\"LIFO stack that stores its elements in a Python list (Section 6.1.2).\"\"\"\n\n    def __init__(self):\n        self._data = []\n\n    def __len__(self):\n        return len(self._data)\n\n    def is_empty(self):\n        return len(self._data) == 0\n\n    def push(self, e):\n        self._data.append(e)\n\n    def top(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data[-1]\n\n    def pop(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data.pop()\n\n\nclass ArrayQueue:\n    \"\"\"FIFO queue that uses a Python list as a circular array (Section 6.2.2).\"\"\"\n\n    DEFAULT_CAPACITY = 10\n\n    def __init__(self):\n        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY\n        self._size = 0\n        self._front = 0\n\n    def __len__(self):\n        return self._size\n\n    def is_empty(self):\n        return self._size == 0\n\n    def first(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        return self._data[self._front]\n\n    def dequeue(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        answer = self._data[self._front]\n        self._data[self._front] = None\n        self._front = (self._front + 1) % len(self._data)\n        self._size -= 1\n        return answer\n\n    def enqueue(self, e):\n        if self._size == len(self._data):\n            self._resize(2 * len(self._data))\n        avail = (self._front + self._size) % len(self._data)\n        self._data[avail] = e\n        self._size += 1\n\n    def _resize(self, cap):\n        old = self._data\n        self._data = [None] * cap\n        walk = self._front\n        for k in range(self._size):\n            self._data[k] = old[walk]\n            walk = (walk + 1) % len(old)\n        self._front = 0\n",
+      "rules": {
+        "forbid_calls": [
+          "eval"
+        ],
+        "forbid_recursion": true
+      },
+      "starter_code": "def eval_postfix(expr):\n    \"\"\"Return the value of the postfix expression expr.\"\"\"\n    pass\n",
+      "hints": [
+        "Scan the tokens left to right; numbers wait on a stack until an operator needs them.",
+        "An operator pops two values. The first one popped is the right operand.",
+        "For '8 3 -' the answer is 5, not -3: check your operand order. float(token) converts numbers."
+      ],
+      "tests": [
+        {
+          "args": [
+            "5 2 + 8 3 - * 4 /"
+          ],
+          "expected": 8.75,
+          "tolerance": 1e-09
+        },
+        {
+          "args": [
+            "8 3 -"
+          ],
+          "expected": 5,
+          "tolerance": 1e-09
+        },
+        {
+          "args": [
+            "42"
+          ],
+          "expected": 42,
+          "tolerance": 1e-09,
+          "edge": true
+        },
+        {
+          "args": [
+            "2 3 4 * +"
+          ],
+          "expected": 14,
+          "tolerance": 1e-09
+        },
+        {
+          "args": [
+            "1 2 /"
+          ],
+          "expected": 0.5,
+          "tolerance": 1e-09
+        }
+      ]
+    },
+    {
+      "id": "C-6.16",
+      "title": "Bounded Stack",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "stacks",
+        "classes",
+        "exceptions"
+      ],
+      "description": "Modify ArrayStack so that its constructor takes an optional maxlen (default None, meaning unlimited). If push is called when the stack already holds maxlen elements, raise a Full exception.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n",
+      "provided": "Empty is loaded for you; the starter code contains ArrayStack and a Full exception to use.",
+      "starter_code": "class Full(Exception):\n    \"\"\"Error raised when pushing onto a full container.\"\"\"\n    pass\n\n\nclass ArrayStack:\n    \"\"\"LIFO stack that stores its elements in a Python list (Section 6.1.2).\"\"\"\n\n    def __init__(self):\n        self._data = []\n\n    def __len__(self):\n        return len(self._data)\n\n    def is_empty(self):\n        return len(self._data) == 0\n\n    def push(self, e):\n        self._data.append(e)\n\n    def top(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data[-1]\n\n    def pop(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data.pop()\n",
+      "hints": [
+        "The stack needs to remember its maximum size.",
+        "Store maxlen in __init__; in push, compare len(self._data) with it before appending.",
+        "maxlen=None means no limit, so only check when self._maxlen is not None."
+      ],
+      "tests": [
+        {
+          "setup": "s = ArrayStack(2)\ns.push(1)\ns.push(2)\ns.push(3)",
+          "raises": "Full"
+        },
+        {
+          "setup": "s = ArrayStack(2)\ns.push(1)\ns.push(2)\ns.pop()\ns.push(9)",
+          "expr": "(len(s), s.top())",
+          "expected": [
+            2,
+            9
+          ]
+        },
+        {
+          "setup": "s = ArrayStack()\nfor k in range(1000):\n    s.push(k)",
+          "expr": "len(s)",
+          "expected": 1000,
+          "description": "No limit by default."
+        },
+        {
+          "setup": "s = ArrayStack(0)\ns.push(1)",
+          "raises": "Full",
+          "edge": true
+        },
+        {
+          "setup": "s = ArrayStack(3)\ns.pop()",
+          "raises": "Empty",
+          "edge": true
+        }
+      ]
+    },
+    {
+      "id": "C-6.29",
+      "title": "Rotate the Queue",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "queues",
+        "circular arrays",
+        "modular arithmetic"
+      ],
+      "description": "Add a rotate() method to ArrayQueue with the same effect as Q.enqueue(Q.dequeue()): the front element moves to the back. Do it directly on the circular array (no need to change _size). Raise Empty if the queue is empty.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n",
+      "provided": "Empty is loaded for you; the starter code is ArrayQueue.",
+      "starter_code": "class ArrayQueue:\n    \"\"\"FIFO queue that uses a Python list as a circular array (Section 6.2.2).\"\"\"\n\n    DEFAULT_CAPACITY = 10\n\n    def __init__(self):\n        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY\n        self._size = 0\n        self._front = 0\n\n    def __len__(self):\n        return self._size\n\n    def is_empty(self):\n        return self._size == 0\n\n    def first(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        return self._data[self._front]\n\n    def dequeue(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        answer = self._data[self._front]\n        self._data[self._front] = None\n        self._front = (self._front + 1) % len(self._data)\n        self._size -= 1\n        return answer\n\n    def enqueue(self, e):\n        if self._size == len(self._data):\n            self._resize(2 * len(self._data))\n        avail = (self._front + self._size) % len(self._data)\n        self._data[avail] = e\n        self._size += 1\n\n    def _resize(self, cap):\n        old = self._data\n        self._data = [None] * cap\n        walk = self._front\n        for k in range(self._size):\n            self._data[k] = old[walk]\n            walk = (walk + 1) % len(old)\n        self._front = 0\n\n    def rotate(self):\n        pass\n",
+      "hints": [
+        "The back of the queue is the slot just after the last element.",
+        "That slot is (self._front + self._size) % len(self._data). Copy the front element there, then advance _front.",
+        "Moving _front also uses % len(self._data). Check what happens when the array is completely full."
+      ],
+      "tests": [
+        {
+          "setup": "q = ArrayQueue()\nfor v in [1, 2, 3]:\n    q.enqueue(v)\nq.rotate()",
+          "expr": "[q.dequeue() for _ in range(3)]",
+          "expected": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "setup": "q = ArrayQueue()\nfor v in range(10):\n    q.enqueue(v)\nq.rotate()\nq.rotate()",
+          "expr": "(len(q), [q.dequeue() for _ in range(10)])",
+          "expected": [
+            10,
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              0,
+              1
+            ]
+          ],
+          "description": "A completely full queue (capacity 10)."
+        },
+        {
+          "setup": "q = ArrayQueue()\nq.enqueue('solo')\nq.rotate()",
+          "expr": "(len(q), q.first())",
+          "expected": [
+            1,
+            "solo"
+          ],
+          "edge": true
+        },
+        {
+          "setup": "q = ArrayQueue()\nq.rotate()",
+          "raises": "Empty",
+          "edge": true
+        }
+      ]
+    },
+    {
+      "id": "R-6.11",
+      "title": "Queue Adapter over collections.deque",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "queues",
+        "adapter pattern",
+        "classes"
+      ],
+      "description": "Write a class DequeQueue that implements the queue ADT (enqueue, dequeue, first, is_empty, __len__) using a collections.deque for storage. dequeue and first raise Empty when the queue is empty.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n",
+      "provided": "Empty is loaded for you.",
+      "starter_code": "from collections import deque\n\n\nclass DequeQueue:\n    def __init__(self):\n        pass\n",
+      "hints": [
+        "An adapter keeps a deque in an instance variable and forwards each operation to it.",
+        "deque.append adds at the back; deque.popleft removes from the front; d[0] reads the front.",
+        "Check for emptiness yourself and raise Empty, otherwise the deque raises IndexError."
+      ],
+      "tests": [
+        {
+          "setup": "q = DequeQueue()\nfor v in [4, 5, 6]:\n    q.enqueue(v)",
+          "expr": "(q.first(), q.dequeue(), q.dequeue(), len(q))",
+          "expected": [
+            4,
+            4,
+            5,
+            1
+          ]
+        },
+        {
+          "setup": "q = DequeQueue()",
+          "expr": "(q.is_empty(), len(q))",
+          "expected": [
+            true,
+            0
+          ],
+          "edge": true
+        },
+        {
+          "setup": "q = DequeQueue()\nq.dequeue()",
+          "raises": "Empty",
+          "edge": true
+        },
+        {
+          "setup": "q = DequeQueue()\nq.first()",
+          "raises": "Empty",
+          "edge": true
+        }
+      ]
+    },
+    {
+      "id": "C-6.25",
+      "title": "Queue from Two Stacks",
+      "type": "code",
+      "difficulty": "hard",
+      "concepts": [
+        "queues",
+        "stacks",
+        "amortized analysis"
+      ],
+      "description": "Write a class StackQueue implementing enqueue, dequeue, first, is_empty and __len__ using two ArrayStack instances as its only storage, so that every operation runs in amortized O(1) time. dequeue and first raise Empty on an empty queue.",
+      "provided": "Empty, ArrayStack and ArrayQueue (the textbook-style classes) are already loaded for you.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n\n\nclass ArrayStack:\n    \"\"\"LIFO stack that stores its elements in a Python list (Section 6.1.2).\"\"\"\n\n    def __init__(self):\n        self._data = []\n\n    def __len__(self):\n        return len(self._data)\n\n    def is_empty(self):\n        return len(self._data) == 0\n\n    def push(self, e):\n        self._data.append(e)\n\n    def top(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data[-1]\n\n    def pop(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data.pop()\n\n\nclass ArrayQueue:\n    \"\"\"FIFO queue that uses a Python list as a circular array (Section 6.2.2).\"\"\"\n\n    DEFAULT_CAPACITY = 10\n\n    def __init__(self):\n        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY\n        self._size = 0\n        self._front = 0\n\n    def __len__(self):\n        return self._size\n\n    def is_empty(self):\n        return self._size == 0\n\n    def first(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        return self._data[self._front]\n\n    def dequeue(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        answer = self._data[self._front]\n        self._data[self._front] = None\n        self._front = (self._front + 1) % len(self._data)\n        self._size -= 1\n        return answer\n\n    def enqueue(self, e):\n        if self._size == len(self._data):\n            self._resize(2 * len(self._data))\n        avail = (self._front + self._size) % len(self._data)\n        self._data[avail] = e\n        self._size += 1\n\n    def _resize(self, cap):\n        old = self._data\n        self._data = [None] * cap\n        walk = self._front\n        for k in range(self._size):\n            self._data[k] = old[walk]\n            walk = (walk + 1) % len(old)\n        self._front = 0\n",
+      "rules": {
+        "require_names": [
+          "ArrayStack"
+        ]
+      },
+      "starter_code": "class StackQueue:\n    def __init__(self):\n        self._in = ArrayStack()\n        self._out = ArrayStack()\n",
+      "hints": [
+        "One stack receives new elements; the other hands out elements in FIFO order.",
+        "Only when the 'out' stack is empty, move everything from 'in' to 'out'; that reverses the order exactly once per element.",
+        "len is the sum of both stacks. A test does 100,000 operations, so do not move elements back and forth on every call."
+      ],
+      "tests": [
+        {
+          "setup": "q = StackQueue()\nfor v in [1, 2, 3]:\n    q.enqueue(v)",
+          "expr": "(q.dequeue(), q.first(), len(q))",
+          "expected": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "setup": "q = StackQueue()\nq.enqueue('a')\nq.enqueue('b')\nq.dequeue()\nq.enqueue('c')",
+          "expr": "[q.dequeue(), q.dequeue(), q.is_empty()]",
+          "expected": [
+            "b",
+            "c",
+            true
+          ]
+        },
+        {
+          "setup": "q = StackQueue()\nq.dequeue()",
+          "raises": "Empty",
+          "edge": true
+        },
+        {
+          "setup": "q = StackQueue()\ntotal = 0\nfor k in range(50000):\n    q.enqueue(k)\n    q.enqueue(k)\n    total += q.dequeue()",
+          "expr": "(len(q), total)",
+          "expected": [
+            50000,
+            624975000
+          ],
+          "description": "Performance test: 150,000 operations."
+        }
+      ]
+    },
+    {
+      "id": "P-6.35",
+      "title": "Leaky Stack (Limited Undo)",
+      "type": "code",
+      "difficulty": "hard",
+      "concepts": [
+        "stacks",
+        "circular arrays",
+        "modular arithmetic"
+      ],
+      "description": "Write a class LeakyStack(capacity) with push, pop, top, is_empty and __len__. When push is called on a full stack, the new element goes on top and the oldest (bottom) element is discarded. Store elements in a fixed-size list used as a circular array. pop and top raise Empty when empty.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n",
+      "provided": "Empty is loaded for you.",
+      "rules": {
+        "forbid_methods": [
+          "insert"
+        ]
+      },
+      "starter_code": "class LeakyStack:\n    def __init__(self, capacity):\n        self._data = [None] * capacity\n        self._size = 0\n        self._bottom = 0\n",
+      "hints": [
+        "Think of the list as a ring: you need to know where the bottom is and how many elements there are.",
+        "The top is at (bottom + size - 1) % capacity. Pushing on a full stack overwrites the bottom slot and moves bottom forward.",
+        "Pop does not move bottom; it just shrinks size. Do not use list.insert or pop(0): they are O(n)."
+      ],
+      "tests": [
+        {
+          "setup": "s = LeakyStack(3)\nfor v in [1, 2, 3, 4, 5]:\n    s.push(v)",
+          "expr": "(len(s), s.pop(), s.pop(), s.pop(), s.is_empty())",
+          "expected": [
+            3,
+            5,
+            4,
+            3,
+            true
+          ]
+        },
+        {
+          "setup": "s = LeakyStack(2)\ns.push('a')\ns.push('b')\ns.pop()\ns.push('c')\ns.push('d')",
+          "expr": "(s.top(), len(s), s.pop(), s.pop())",
+          "expected": [
+            "d",
+            2,
+            "d",
+            "c"
+          ]
+        },
+        {
+          "setup": "s = LeakyStack(4)\ns.pop()",
+          "raises": "Empty",
+          "edge": true
+        },
+        {
+          "setup": "s = LeakyStack(1)\ns.push(1)\ns.push(2)",
+          "expr": "(len(s), s.top())",
+          "expected": [
+            1,
+            2
+          ],
+          "edge": true
+        }
+      ]
+    },
+    {
+      "id": "P-6.36",
+      "title": "FIFO Capital Gains",
+      "type": "code",
+      "difficulty": "hard",
+      "concepts": [
+        "queues",
+        "parsing",
+        "simulation"
+      ],
+      "function_name": "capital_gain",
+      "parameters": [
+        "transactions"
+      ],
+      "description": "transactions is a list of strings, each of the form 'buy x share(s) at y each' or 'sell x share(s) at y each' (x and y are integers). Using the FIFO rule (the shares sold are the ones held longest), return the total capital gain (negative for a loss). Example: buy 100 at 20, buy 20 at 24, buy 200 at 36, sell 150 at 30 gives 940.",
+      "provided": "Empty, ArrayStack and ArrayQueue (the textbook-style classes) are already loaded for you.",
+      "preamble": "class Empty(Exception):\n    \"\"\"Error raised when accessing an element of an empty container.\"\"\"\n    pass\n\n\nclass ArrayStack:\n    \"\"\"LIFO stack that stores its elements in a Python list (Section 6.1.2).\"\"\"\n\n    def __init__(self):\n        self._data = []\n\n    def __len__(self):\n        return len(self._data)\n\n    def is_empty(self):\n        return len(self._data) == 0\n\n    def push(self, e):\n        self._data.append(e)\n\n    def top(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data[-1]\n\n    def pop(self):\n        if self.is_empty():\n            raise Empty(\"Stack is empty\")\n        return self._data.pop()\n\n\nclass ArrayQueue:\n    \"\"\"FIFO queue that uses a Python list as a circular array (Section 6.2.2).\"\"\"\n\n    DEFAULT_CAPACITY = 10\n\n    def __init__(self):\n        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY\n        self._size = 0\n        self._front = 0\n\n    def __len__(self):\n        return self._size\n\n    def is_empty(self):\n        return self._size == 0\n\n    def first(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        return self._data[self._front]\n\n    def dequeue(self):\n        if self.is_empty():\n            raise Empty(\"Queue is empty\")\n        answer = self._data[self._front]\n        self._data[self._front] = None\n        self._front = (self._front + 1) % len(self._data)\n        self._size -= 1\n        return answer\n\n    def enqueue(self, e):\n        if self._size == len(self._data):\n            self._resize(2 * len(self._data))\n        avail = (self._front + self._size) % len(self._data)\n        self._data[avail] = e\n        self._size += 1\n\n    def _resize(self, cap):\n        old = self._data\n        self._data = [None] * cap\n        walk = self._front\n        for k in range(self._size):\n            self._data[k] = old[walk]\n            walk = (walk + 1) % len(old)\n        self._front = 0\n",
+      "starter_code": "def capital_gain(transactions):\n    \"\"\"Return the total FIFO capital gain for the transactions.\"\"\"\n    pass\n",
+      "hints": [
+        "Keep a queue of purchase lots: [shares remaining, price paid].",
+        "When selling, take shares from the front lot; if it runs out, dequeue it and continue with the next lot.",
+        "A sale may use only part of a lot; that lot must stay at the front with fewer shares. line.split() gives the numbers at positions 1 and 4."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              "buy 100 share(s) at 20 each",
+              "buy 20 share(s) at 24 each",
+              "buy 200 share(s) at 36 each",
+              "sell 150 share(s) at 30 each"
+            ]
+          ],
+          "expected": 940
+        },
+        {
+          "args": [
+            [
+              "buy 10 share(s) at 50 each",
+              "sell 10 share(s) at 40 each"
+            ]
+          ],
+          "expected": -100
+        },
+        {
+          "args": [
+            [
+              "buy 5 share(s) at 10 each",
+              "sell 2 share(s) at 15 each",
+              "buy 5 share(s) at 20 each",
+              "sell 6 share(s) at 30 each"
+            ]
+          ],
+          "expected": 100
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0,
+          "edge": true
+        }
+      ]
+    }
+  ]
+}

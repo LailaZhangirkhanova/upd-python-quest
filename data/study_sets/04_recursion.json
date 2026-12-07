@@ -1,0 +1,1203 @@
+{
+  "study_set_id": "recursion",
+  "order": 4,
+  "chapter": 4,
+  "title": "Recursion",
+  "emoji": "🌀",
+  "summary": "Base cases, recursion traces, divide and conquer, and recursion on strings and sequences.",
+  "source": {
+    "book": "Data Structures and Algorithms in Python",
+    "authors": "Michael T. Goodrich, Roberto Tamassia, Michael H. Goldwasser",
+    "chapter": 4,
+    "section": "4.7 Exercises",
+    "note": "Exercise IDs refer to the textbook. Descriptions are concise paraphrases written for Python Quest, not verbatim textbook text."
+  },
+  "exercises": [
+    {
+      "id": "R-4.1",
+      "title": "Recursive Maximum",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "recursion",
+        "base case",
+        "sequences"
+      ],
+      "function_name": "rec_max",
+      "parameters": [
+        "S"
+      ],
+      "description": "Return the largest element of a non-empty sequence S using recursion.",
+      "starter_code": "def rec_max(S):\n    \"\"\"Return the maximum of the non-empty sequence S, recursively.\"\"\"\n    pass\n",
+      "hints": [
+        "Split the problem: the maximum of S is the larger of S[0] and the maximum of the rest.",
+        "A one-element sequence is the base case. A helper with an index parameter (or extra default parameter) avoids copying the list.",
+        "Make sure each recursive call works on a strictly smaller part of S, otherwise you will hit RecursionError."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              9,
+              2
+            ]
+          ],
+          "expected": 9
+        },
+        {
+          "args": [
+            [
+              -4,
+              -8,
+              -1,
+              -7
+            ]
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              5
+            ]
+          ],
+          "expected": 5,
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          ],
+          "expected": 10
+        }
+      ],
+      "constraints": [
+        "Use recursion, not loops.",
+        "Do not use max() or sorted()."
+      ],
+      "rules": {
+        "require_recursion": true,
+        "forbid_loops": true,
+        "forbid_calls": [
+          "max",
+          "sorted"
+        ]
+      }
+    },
+    {
+      "id": "R-4.6",
+      "title": "Harmonic Numbers",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "recursion",
+        "base case",
+        "floats"
+      ],
+      "function_name": "harmonic",
+      "parameters": [
+        "n"
+      ],
+      "description": "Return the n-th harmonic number H(n) = 1 + 1/2 + ... + 1/n recursively. H(0) is 0.",
+      "starter_code": "def harmonic(n):\n    \"\"\"Return 1 + 1/2 + ... + 1/n, recursively.\"\"\"\n    pass\n",
+      "hints": [
+        "H(n) is H(n - 1) plus one more term.",
+        "The base case is n == 0, where the sum is empty.",
+        "Use true division (/) so 1/2 is 0.5, not 0."
+      ],
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0,
+          "tolerance": 1e-09,
+          "edge": true
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1.0,
+          "tolerance": 1e-09
+        },
+        {
+          "args": [
+            4
+          ],
+          "expected": 2.0833333333333335,
+          "tolerance": 1e-09
+        },
+        {
+          "args": [
+            50
+          ],
+          "expected": 4.499205338329425,
+          "tolerance": 1e-09
+        }
+      ],
+      "constraints": [
+        "Use recursion, not loops."
+      ],
+      "rules": {
+        "require_recursion": true,
+        "forbid_loops": true
+      }
+    },
+    {
+      "id": "R-4.7",
+      "title": "String of Digits to Integer",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "recursion",
+        "strings",
+        "place value"
+      ],
+      "function_name": "str_to_int",
+      "parameters": [
+        "digits"
+      ],
+      "description": "Convert a non-empty string of decimal digits, such as '13531', into the integer it represents, using recursion.",
+      "starter_code": "def str_to_int(digits):\n    \"\"\"Return the integer represented by the digit string, recursively.\"\"\"\n    pass\n",
+      "hints": [
+        "The value of '1353' + '1' is 10 times the value of '1353', plus 1.",
+        "ord(ch) - ord('0') turns one digit character into its number.",
+        "A single character is the base case. Trace '42': it should be 4 * 10 + 2."
+      ],
+      "tests": [
+        {
+          "args": [
+            "7"
+          ],
+          "expected": 7,
+          "edge": true
+        },
+        {
+          "args": [
+            "13531"
+          ],
+          "expected": 13531
+        },
+        {
+          "args": [
+            "0042"
+          ],
+          "expected": 42
+        },
+        {
+          "args": [
+            "9081726354"
+          ],
+          "expected": 9081726354
+        }
+      ],
+      "constraints": [
+        "Do not call int(), eval(), or float().",
+        "Use recursion, not loops."
+      ],
+      "rules": {
+        "require_recursion": true,
+        "forbid_loops": true,
+        "forbid_calls": [
+          "int",
+          "eval",
+          "float"
+        ]
+      }
+    },
+    {
+      "id": "C-4.9",
+      "title": "Recursive Min and Max",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "recursion",
+        "tuples",
+        "sequences"
+      ],
+      "function_name": "rec_minmax",
+      "parameters": [
+        "S"
+      ],
+      "description": "Return a tuple (smallest, largest) for a non-empty sequence S, using recursion and no loops.",
+      "starter_code": "def rec_minmax(S):\n    \"\"\"Return (min, max) of the non-empty sequence S without loops.\"\"\"\n    pass\n",
+      "hints": [
+        "Ask the recursive call for the (min, max) of the rest of the sequence, then compare with one element.",
+        "The base case is a single element x, whose answer is (x, x).",
+        "Unpack the recursive result: lo, hi = rec_minmax(...). Do not compare tuples directly."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              8,
+              6
+            ]
+          ],
+          "expected": [
+            2,
+            8
+          ]
+        },
+        {
+          "args": [
+            [
+              7
+            ]
+          ],
+          "expected": [
+            7,
+            7
+          ],
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              -1,
+              -5,
+              3
+            ]
+          ],
+          "expected": [
+            -5,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "expected": [
+            2,
+            2
+          ]
+        }
+      ],
+      "constraints": [
+        "No loops or comprehensions.",
+        "Do not use min(), max(), or sorted()."
+      ],
+      "rules": {
+        "require_recursion": true,
+        "forbid_loops": true,
+        "forbid_calls": [
+          "min",
+          "max",
+          "sorted"
+        ]
+      }
+    },
+    {
+      "id": "C-4.10",
+      "title": "Integer Base-2 Logarithm",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "recursion",
+        "integer division"
+      ],
+      "function_name": "log2_floor",
+      "parameters": [
+        "n"
+      ],
+      "description": "For a positive integer n, return the integer part of log₂(n), using only addition and integer division.",
+      "starter_code": "def log2_floor(n):\n    \"\"\"Return floor(log2(n)) using only + and //.\"\"\"\n    pass\n",
+      "hints": [
+        "Halving n lowers its base-2 logarithm by exactly one.",
+        "log2_floor(n) = 1 + log2_floor(n // 2) when n > 1.",
+        "What is the answer for n = 1? That is your base case."
+      ],
+      "tests": [
+        {
+          "args": [
+            1
+          ],
+          "expected": 0,
+          "edge": true
+        },
+        {
+          "args": [
+            2
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            8
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            1000000
+          ],
+          "expected": 19
+        }
+      ],
+      "constraints": [
+        "Use only + and // for arithmetic.",
+        "Do not import math."
+      ],
+      "rules": {
+        "require_recursion": true,
+        "forbid_operators": [
+          "*",
+          "/",
+          "**",
+          "%",
+          "-"
+        ],
+        "forbid_imports": true
+      }
+    },
+    {
+      "id": "C-4.12",
+      "title": "Multiply with Addition Only",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "recursion",
+        "arithmetic"
+      ],
+      "function_name": "multiply",
+      "parameters": [
+        "m",
+        "n"
+      ],
+      "description": "Return the product of two positive integers m and n recursively, using only addition and subtraction.",
+      "starter_code": "def multiply(m, n):\n    \"\"\"Return m * n using only + and -.\"\"\"\n    pass\n",
+      "hints": [
+        "m × n is m added to itself n times.",
+        "multiply(m, n) = m + multiply(m, n - 1).",
+        "Choose the base case carefully: what is multiply(m, 1)?"
+      ],
+      "tests": [
+        {
+          "args": [
+            3,
+            4
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            7,
+            1
+          ],
+          "expected": 7,
+          "edge": true
+        },
+        {
+          "args": [
+            1,
+            9
+          ],
+          "expected": 9
+        },
+        {
+          "args": [
+            12,
+            12
+          ],
+          "expected": 144
+        }
+      ],
+      "constraints": [
+        "Do not use *, /, //, % or **."
+      ],
+      "rules": {
+        "require_recursion": true,
+        "forbid_operators": [
+          "*",
+          "/",
+          "//",
+          "%",
+          "**"
+        ]
+      }
+    },
+    {
+      "id": "C-4.14",
+      "title": "Towers of Hanoi",
+      "type": "code",
+      "difficulty": "hard",
+      "concepts": [
+        "recursion",
+        "divide and conquer"
+      ],
+      "function_name": "hanoi",
+      "parameters": [
+        "n",
+        "source",
+        "target",
+        "spare"
+      ],
+      "description": "Return the list of moves that transfers n disks from peg source to peg target, using spare as temporary storage, never placing a larger disk on a smaller one. Each move is a tuple (from_peg, to_peg). Use the minimum number of moves.",
+      "starter_code": "def hanoi(n, source, target, spare):\n    \"\"\"Return the list of (from_peg, to_peg) moves solving Towers of Hanoi.\"\"\"\n    pass\n",
+      "hints": [
+        "Before the largest disk can move, the n - 1 disks above it must be out of the way.",
+        "Three steps: move n - 1 disks to the spare peg, move the largest disk, move the n - 1 disks back on top of it.",
+        "With 0 disks there are no moves. Check that n = 2 gives exactly 3 moves, in the right order."
+      ],
+      "tests": [
+        {
+          "args": [
+            0,
+            "a",
+            "c",
+            "b"
+          ],
+          "expected": [],
+          "edge": true
+        },
+        {
+          "args": [
+            1,
+            "a",
+            "c",
+            "b"
+          ],
+          "expected": [
+            [
+              "a",
+              "c"
+            ]
+          ],
+          "edge": true
+        },
+        {
+          "args": [
+            2,
+            "a",
+            "c",
+            "b"
+          ],
+          "expected": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "a",
+              "c"
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ]
+        },
+        {
+          "args": [
+            3,
+            "a",
+            "c",
+            "b"
+          ],
+          "expected": [
+            [
+              "a",
+              "c"
+            ],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c",
+              "b"
+            ],
+            [
+              "a",
+              "c"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "c"
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ]
+        },
+        {
+          "args": [
+            10,
+            "x",
+            "y",
+            "z"
+          ],
+          "check": "len(result) == 1023",
+          "check_description": "1023 moves for 10 disks"
+        }
+      ],
+      "rules": {
+        "require_recursion": true
+      }
+    },
+    {
+      "id": "C-4.15",
+      "title": "All Subsets",
+      "type": "code",
+      "difficulty": "hard",
+      "concepts": [
+        "recursion",
+        "combinatorics",
+        "lists"
+      ],
+      "function_name": "subsets",
+      "parameters": [
+        "items"
+      ],
+      "description": "Return a list of all subsets of the list items (whose elements are distinct). Each subset is a list. The order of the subsets, and of elements inside each subset, does not matter, but no subset may appear twice.",
+      "starter_code": "def subsets(items):\n    \"\"\"Return all subsets of items as a list of lists.\"\"\"\n    pass\n",
+      "hints": [
+        "Every subset either contains the first element or it does not.",
+        "Get the subsets of the remaining items recursively, then return those plus copies of them with the first element added.",
+        "The only subset of an empty list is the empty list, so the base case returns [[]], not []."
+      ],
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": [
+            []
+          ],
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              1
+            ]
+          ],
+          "expected": [
+            [],
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": [
+            [],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "check": "len(result) == 1024 and len(set(tuple(sorted(s)) for s in result)) == 1024",
+          "check_description": "1024 different subsets"
+        }
+      ],
+      "comparison": "unordered_nested",
+      "rules": {
+        "require_recursion": true
+      }
+    },
+    {
+      "id": "C-4.16",
+      "title": "Reverse a String Recursively",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "recursion",
+        "strings"
+      ],
+      "function_name": "reverse_string",
+      "parameters": [
+        "s"
+      ],
+      "description": "Return the reverse of string s using recursion. For example, 'pots&pans' becomes 'snap&stop'.",
+      "starter_code": "def reverse_string(s):\n    \"\"\"Return s reversed, recursively.\"\"\"\n    pass\n",
+      "hints": [
+        "The reverse of s is the reverse of everything after the first character, followed by the first character.",
+        "s[1:] is the rest of the string; s[0] is the first character.",
+        "The empty string is its own reverse: that is a safe base case."
+      ],
+      "tests": [
+        {
+          "args": [
+            "pots&pans"
+          ],
+          "expected": "snap&stop"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": "",
+          "edge": true
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "expected": "a",
+          "edge": true
+        },
+        {
+          "args": [
+            "recursion"
+          ],
+          "expected": "noisrucer"
+        }
+      ],
+      "constraints": [
+        "Do not use reversed() or a negative-step slice like s[::-1]."
+      ],
+      "rules": {
+        "require_recursion": true,
+        "forbid_loops": true,
+        "forbid_calls": [
+          "reversed"
+        ],
+        "forbid_reverse_slice": true
+      }
+    },
+    {
+      "id": "C-4.17",
+      "title": "Palindrome Check",
+      "type": "code",
+      "difficulty": "easy",
+      "concepts": [
+        "recursion",
+        "strings"
+      ],
+      "function_name": "is_palindrome",
+      "parameters": [
+        "s"
+      ],
+      "description": "Return True if string s reads the same forwards and backwards, using recursion.",
+      "starter_code": "def is_palindrome(s):\n    \"\"\"Return True if s is a palindrome, recursively.\"\"\"\n    pass\n",
+      "hints": [
+        "Compare the outer characters, then check what is inside them.",
+        "s[1:-1] is the string without its first and last characters.",
+        "Strings of length 0 or 1 are palindromes; make sure both are covered."
+      ],
+      "tests": [
+        {
+          "args": [
+            "racecar"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "gohangasalamiimalasagnahog"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "python"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "ab"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": true,
+          "edge": true
+        },
+        {
+          "args": [
+            "x"
+          ],
+          "expected": true,
+          "edge": true
+        }
+      ],
+      "constraints": [
+        "Do not compare s with s[::-1] or reversed(s)."
+      ],
+      "rules": {
+        "require_recursion": true,
+        "forbid_loops": true,
+        "forbid_calls": [
+          "reversed"
+        ],
+        "forbid_reverse_slice": true
+      }
+    },
+    {
+      "id": "C-4.18",
+      "title": "More Vowels Than Consonants?",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "recursion",
+        "strings",
+        "counting"
+      ],
+      "function_name": "more_vowels",
+      "parameters": [
+        "s"
+      ],
+      "description": "Return True if s contains more vowels than consonants, using recursion. Vowels are a, e, i, o, u in either case; consonants are all other letters; non-letters are ignored.",
+      "starter_code": "def more_vowels(s):\n    \"\"\"Return True if s has more vowels than consonants.\"\"\"\n    pass\n",
+      "hints": [
+        "Let a recursive helper return a single number: (vowels - consonants) for a string.",
+        "Each character adds +1, -1, or 0 to that balance; ch.isalpha() and ch.lower() in 'aeiou' help classify it.",
+        "The function itself then returns helper(s) > 0. An empty string has a balance of 0."
+      ],
+      "tests": [
+        {
+          "args": [
+            "aeb"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "rhythm"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "Area!!"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "ab"
+          ],
+          "expected": false,
+          "edge": true
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": false,
+          "edge": true
+        }
+      ],
+      "rules": {
+        "require_recursion": true,
+        "forbid_loops": true
+      }
+    },
+    {
+      "id": "C-4.19",
+      "title": "Evens Before Odds",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "recursion",
+        "in-place mutation",
+        "lists"
+      ],
+      "function_name": "evens_first",
+      "parameters": [
+        "S"
+      ],
+      "description": "Rearrange the list S in place, recursively, so that all even values come before all odd values. The function returns None.",
+      "starter_code": "def evens_first(S):\n    \"\"\"Rearrange S in place so all even values precede all odd values.\"\"\"\n    pass\n",
+      "hints": [
+        "Work with two positions: one from the left, one from the right.",
+        "If the left value is even, it is already in place; if the right value is odd, it is too. Otherwise swap them. Recurse on the inner part.",
+        "Stop when the positions meet. Remember: change S itself and return None."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "check": "result is None and sorted(args[0]) == [1, 2, 3, 4, 5, 6] and [x % 2 for x in args[0]] == sorted(x % 2 for x in args[0])",
+          "check_description": "the same values, evens first, changed in place"
+        },
+        {
+          "args": [
+            [
+              7,
+              9,
+              11
+            ]
+          ],
+          "check": "result is None and sorted(args[0]) == [7, 9, 11]",
+          "check_description": "[7, 9, 11] in any order"
+        },
+        {
+          "args": [
+            []
+          ],
+          "check": "result is None and args[0] == []",
+          "check_description": "[] unchanged",
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              5,
+              4
+            ]
+          ],
+          "check": "result is None and args[0] == [4, 5]",
+          "check_description": "[4, 5]"
+        }
+      ],
+      "rules": {
+        "require_recursion": true,
+        "forbid_loops": true
+      }
+    },
+    {
+      "id": "C-4.21",
+      "title": "Pair That Sums to k",
+      "type": "code",
+      "difficulty": "hard",
+      "concepts": [
+        "recursion",
+        "sorted sequences",
+        "two pointers"
+      ],
+      "function_name": "find_pair",
+      "parameters": [
+        "S",
+        "k"
+      ],
+      "description": "S holds distinct integers in increasing order. Return a tuple (a, b) of two elements of S with a < b and a + b == k, or None if no such pair exists. Use recursion and aim for O(n) time.",
+      "starter_code": "def find_pair(S, k):\n    \"\"\"Return (a, b) from sorted S with a + b == k, or None.\"\"\"\n    pass\n",
+      "hints": [
+        "Look at the smallest and largest remaining values. If their sum is too big, the largest value cannot be part of any answer.",
+        "Recurse with a left index and a right index; move one of them inward each call.",
+        "When the indices meet there is no pair: return None."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              3,
+              5,
+              8,
+              11
+            ],
+            13
+          ],
+          "check": "result is not None and result[0] < result[1] and result[0] + result[1] == 13 and result[0] in args[0] and result[1] in args[0]",
+          "check_description": "a valid pair, e.g. (5, 8)"
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              4
+            ],
+            10
+          ],
+          "expected": null
+        },
+        {
+          "args": [
+            [
+              2,
+              3
+            ],
+            5
+          ],
+          "expected": [
+            2,
+            3
+          ],
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              6
+            ],
+            12
+          ],
+          "expected": null,
+          "edge": true
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1,
+              2,
+              7
+            ],
+            3
+          ],
+          "expected": [
+            -4,
+            7
+          ]
+        }
+      ],
+      "rules": {
+        "require_recursion": true,
+        "forbid_loops": true
+      }
+    },
+    {
+      "id": "C-4.22",
+      "title": "Repeated Squaring Without Recursion",
+      "type": "code",
+      "difficulty": "medium",
+      "concepts": [
+        "iteration",
+        "repeated squaring",
+        "binary"
+      ],
+      "function_name": "power",
+      "parameters": [
+        "x",
+        "n"
+      ],
+      "description": "Compute x to the power n (n ≥ 0 is an integer) without recursion, using repeated squaring so that only O(log n) multiplications are needed.",
+      "starter_code": "def power(x, n):\n    \"\"\"Return x ** n using an iterative repeated-squaring loop.\"\"\"\n    pass\n",
+      "hints": [
+        "Look at n in binary: x^13 = x^8 · x^4 · x^1.",
+        "Keep a running 'base' that is squared every step, and multiply it into the answer when the current low bit of n is 1.",
+        "Halve n each step (n // 2 or n >> 1). power(x, 0) must be 1."
+      ],
+      "tests": [
+        {
+          "args": [
+            2,
+            10
+          ],
+          "expected": 1024
+        },
+        {
+          "args": [
+            5,
+            0
+          ],
+          "expected": 1,
+          "edge": true
+        },
+        {
+          "args": [
+            3,
+            13
+          ],
+          "expected": 1594323
+        },
+        {
+          "args": [
+            7,
+            1
+          ],
+          "expected": 7,
+          "edge": true
+        },
+        {
+          "args": [
+            2,
+            1000
+          ],
+          "expected": 10715086071862673209484250490600018105614048117055336074437503883703510511249361224931983788156958581275946729175531468251871452856923140435984577574698574803934567774824230985421074605062371141877954182153046474983581941267398767559165543946077062914571196477686542167660429831652624386837205668069376
+        }
+      ],
+      "constraints": [
+        "No recursion.",
+        "Do not use ** or pow()."
+      ],
+      "rules": {
+        "forbid_recursion": true,
+        "forbid_operators": [
+          "**"
+        ],
+        "forbid_calls": [
+          "pow"
+        ]
+      }
+    },
+    {
+      "id": "R-4.2",
+      "title": "Counting Recursive Calls",
+      "type": "mcq",
+      "difficulty": "easy",
+      "concepts": [
+        "recursion trace",
+        "base case"
+      ],
+      "question": "How many calls to power are made in total (including the first) when evaluating power(2, 5)?",
+      "code": "def power(x, n):\n    if n == 0:\n        return 1\n    return x * power(x, n - 1)",
+      "options": [
+        {
+          "text": "3",
+          "misconception": "recursion_trace"
+        },
+        {
+          "text": "32",
+          "misconception": "recursion_trace"
+        },
+        {
+          "text": "6",
+          "misconception": null
+        },
+        {
+          "text": "5",
+          "misconception": "off_by_one"
+        }
+      ],
+      "answer": 2,
+      "explanation": "The calls use n = 5, 4, 3, 2, 1 and 0. The call with n = 0 is the base case, so there are 6 calls."
+    },
+    {
+      "id": "R-4.8",
+      "title": "Isabel's Pairwise Sum",
+      "type": "mcq",
+      "difficulty": "medium",
+      "concepts": [
+        "recursion",
+        "big-O",
+        "geometric series"
+      ],
+      "question": "Isabel sums n numbers (n a power of two) by repeatedly replacing the list with a half-size list of pairwise sums until one value is left. What is the running time?",
+      "options": [
+        {
+          "text": "O(n²)",
+          "misconception": "big_o_analysis"
+        },
+        {
+          "text": "O(n)",
+          "misconception": null
+        },
+        {
+          "text": "O(n log n)",
+          "misconception": "summations"
+        },
+        {
+          "text": "O(log n)",
+          "misconception": "big_o_analysis"
+        }
+      ],
+      "answer": 1,
+      "explanation": "The rounds do n/2 + n/4 + ... + 1 additions, a geometric series that is less than n. So the total is O(n), even though there are log n rounds."
+    },
+    {
+      "id": "Sec-4.3",
+      "title": "Missing Base Case",
+      "type": "mcq",
+      "difficulty": "easy",
+      "concepts": [
+        "recursion",
+        "base case"
+      ],
+      "question": "What happens when count_down(3) runs?",
+      "code": "def count_down(n):\n    print(n)\n    count_down(n - 1)",
+      "options": [
+        {
+          "text": "It keeps printing (into negative numbers) until Python raises RecursionError",
+          "misconception": null
+        },
+        {
+          "text": "It prints 3, 2, 1, 0 and stops",
+          "misconception": "missing_base_case"
+        },
+        {
+          "text": "It loops forever and never raises an error",
+          "misconception": "recursion_limit"
+        },
+        {
+          "text": "It prints 3, 2, 1 and stops",
+          "misconception": "missing_base_case"
+        }
+      ],
+      "answer": 0,
+      "explanation": "There is no base case, so the function always calls itself again. Python limits recursion depth (about 1000 by default) and raises RecursionError when it is exceeded."
+    }
+  ]
+}
